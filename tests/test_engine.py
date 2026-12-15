@@ -8,7 +8,7 @@ import pytest
 
 from tempestdl.core import engine as engine_module
 from tempestdl.core import presenter
-from tempestdl.core.control import Control, RateLimiter
+from tempestdl.core.control import Control, Pacer, Paused, RateLimiter
 from tempestdl.core.engine import Engine
 from tempestdl.core.errors import DownloadFailure
 from tempestdl.core.models import Collection, JobState, TaskKind, Track
@@ -274,3 +274,57 @@ def test_many_playlists_keep_their_order_and_are_read_a_few_at_a_time(setup, mon
     assert engine.jobs[9].title == "J"
     wait_for(lambda: all(job.state is JobState.DONE for job in engine.jobs))
     assert peak[0] <= engine_module.RESOLVERS
+
+
+def test_a_block_pauses_the_queue_instead_of_failing_it(setup):
+    build, handler, *_, tmp = setup
+    blocked = []
+    engine = build()
+    engine._on_blocked = lambda: blocked.append(1)
+    handler.fail = {f"a{i}": Exception("HTTP Error 429: Too Many Requests") for i in range(6)}
+    first, second = engine.add("a/6", "music"), engine.add("b/2", "music")
+    wait_for(lambda: first.resolved and second.resolved and not engine._active)
+    assert first.state is second.state is JobState.PAUSED
+    assert not any(task.error for task in first.tasks) and len(blocked) == 1
+    assert "YouTube" in presenter.snapshot(engine.jobs, 0, 1, set())["jobs"][0]["notice"]
+    assert len(handler.started) <= 3  # it did not try all of them
+
+    handler.fail.clear()
+    handler.gate.set()
+    engine.resume_all()
+    wait_for(lambda: first.state is second.state is JobState.DONE)
+    assert not first.notice
+
+
+def test_a_block_while_reading_a_link_keeps_the_link(setup, monkeypatch):
+    build, handler, *_ = setup
+    handler.gate.set()
+    answers = [DownloadFailure("limited", engine_module.BLOCKED), None]
+
+    class Blocked(FakeSource):
+        def resolve(self, url):
+            if failure := answers.pop(0):
+                raise failure
+            return super().resolve(url)
+
+    source = Blocked()
+    monkeypatch.setattr(engine_module, "find_source", lambda url: source)
+    engine = build()
+    job = engine.add("a/1", "music")
+    wait_for(lambda: job.state is JobState.PAUSED)
+    engine.resume(job.id)
+    wait_for(lambda: job.state is JobState.DONE)
+
+
+def test_pacer_allows_a_burst_then_spreads():
+    pacer, control = Pacer(burst=3, gap=0.1), Control()
+    begin = time.monotonic()
+    times = []
+    for _ in range(5):
+        pacer.wait(control)
+        times.append(time.monotonic() - begin)
+    assert times[2] < 0.05 and 0.07 < times[3] < 0.2 and 0.17 < times[4] < 0.3
+    control.pause()
+    with pytest.raises(Paused):
+        pacer.wait(control)
+    assert pacer.count() - time.monotonic() < 0.15  # the cancelled one does not count

@@ -49,7 +49,8 @@ def main() -> None:
     settings = SettingsStore(paths.config_dir() / "settings.json")
     tray = Tray()
     engine = Engine(settings, paths.config_dir() / "queue.json", paths.temp_dir(),
-                    on_settled=lambda job: bridge._job_settled(job))
+                    on_settled=lambda job: bridge._job_settled(job),
+                    on_blocked=lambda: bridge._youtube_blocked())
     bridge = Bridge(engine, settings, tray)
     window = webview.create_window(
         APP_NAME, str(paths.resource("ui", "index.html")), js_api=bridge,

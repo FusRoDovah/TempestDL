@@ -6,11 +6,15 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from tempestdl.core.control import RateLimiter
+from tempestdl.core.control import Pacer, RateLimiter
 from tempestdl.core.models import Task
 from tempestdl.system import tools
 
 log = logging.getLogger(__name__)
+
+# YouTube blocks connections that ask for more than about 300 videos per hour.
+# Short lists are not slowed down, long ones settle at about 260 per hour.
+pacer = Pacer(burst=40, gap=14.0)
 
 
 def _base_options() -> dict[str, Any]:
@@ -28,6 +32,7 @@ def _base_options() -> dict[str, Any]:
 def extract(url: str, **options: Any) -> dict[str, Any]:
     """Read information about a URL without downloading media."""
     import yt_dlp
+    pacer.count()
     with yt_dlp.YoutubeDL(_base_options() | options) as ydl:
         return ydl.sanitize_info(ydl.extract_info(url, download=False))
 
@@ -70,6 +75,9 @@ def download(url: str, task: Task, workdir: Path, limiter: RateLimiter, share: f
     """
     import yt_dlp
     workdir.mkdir(parents=True, exist_ok=True)
+    stage, task.stage = task.stage, "Short break for YouTube"
+    pacer.wait(task.control)
+    task.stage = stage
     progress = _Progress(task, limiter, share)
     settings = _base_options() | {
         "outtmpl": str(workdir / "media.%(ext)s"),

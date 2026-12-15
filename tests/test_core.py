@@ -3,7 +3,7 @@
 import pytest
 
 from tempestdl.core import paths, planner
-from tempestdl.core.errors import NETWORK, describe
+from tempestdl.core.errors import BLOCKED, NETWORK, describe
 from tempestdl.core.models import Collection, Job, TaskKind, Track
 from tempestdl.core.settings import Settings, SettingsStore, validate
 from tempestdl.pipeline.audio import refine
@@ -98,6 +98,11 @@ def test_errors_are_readable():
     lost = describe(Exception("HTTPSConnectionPool: Read timed out"))
     assert lost.kind == NETWORK and lost.retryable
     assert describe(Exception("HTTP Error 403: Forbidden")).retryable
+    for text in ("ERROR: [youtube] abc123XYZ_-: Sign in to confirm you’re not a bot. Use --cookies",
+                 "Unable to download webpage: HTTP Error 429: Too Many Requests",
+                 "Server returned HTTP 429: Too Many Requests."):
+        assert describe(Exception(text)).kind == BLOCKED
+    assert describe(Exception("Sign in to confirm your age")).kind != BLOCKED
 
 
 @pytest.mark.parametrize("title, cleaned", [

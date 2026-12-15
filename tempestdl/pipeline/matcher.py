@@ -18,7 +18,7 @@ from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from typing import Any, Iterator
 
-from tempestdl.core.errors import DownloadFailure, describe
+from tempestdl.core.errors import BLOCKED, DownloadFailure, describe
 from tempestdl.core.models import Track
 from tempestdl.pipeline import ytdlp
 
@@ -292,7 +292,8 @@ def _from_own_channel(track: Track, seen: list[Candidate]) -> Candidate | None:
         try:
             info = ytdlp.extract(f"https://www.youtube.com/watch?v={video.video_id}")
         except Exception as exc:
-            if describe(exc).retryable:
+            failure = describe(exc)
+            if failure.retryable or failure.kind == BLOCKED:
                 raise
             continue  # private or removed
         if owns_channel(track, info):

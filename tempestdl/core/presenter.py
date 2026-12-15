@@ -66,6 +66,7 @@ def _job(job: Job, expanded: bool) -> dict[str, Any]:
         "done": sum(task.state is TaskState.DONE for task in job.tasks),
         "failed": len(failed),
         "stage": running[0].stage if len(running) == 1 else "",
+        "notice": job.notice if job.paused else "",
         "error": job.error or (failed[0].error if failed else ""),
         "network": "network" in (job.error_kind, *(task.error_kind for task in failed)),
         "file": job.tasks[0].id if len(job.tasks) == 1 and job.state is JobState.DONE else "",

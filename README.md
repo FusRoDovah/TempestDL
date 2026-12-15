@@ -55,6 +55,9 @@ exactly and without loss. Videos are encoded again, because only that allows exa
 - Playlist and album folders get their picture as folder icon. Folders that already have their own
   icon are left alone. To add it to older downloads, queue the playlist again: existing files are
   skipped.
+- YouTube blocks connections that download more than about 300 songs per hour. Long playlists are
+  therefore slowed down to about 260 per hour after the first 40 songs. If YouTube blocks anyway,
+  the queue pauses by itself: wait a few hours, then resume.
 - After a restart, unfinished downloads wait as *Paused* and continue where they stopped.
 - If YouTube downloads suddenly fail, update: `.venv\Scripts\python -m pip install -U "yt-dlp[default]" spotdl`
 

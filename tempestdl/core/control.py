@@ -77,6 +77,31 @@ class RateLimiter:
             control.sleep(min(remaining, 0.25))
 
 
+class Pacer:
+    """Spreads requests: `burst` of them at once, after that one every `gap` seconds."""
+
+    def __init__(self, burst: int, gap: float) -> None:
+        self._lock = threading.Lock()
+        self._gap, self._credit = gap, burst * gap
+        self._next = 0.0  # when the next request would be due without any credit
+
+    def count(self) -> float:
+        """Register one request and return the time at which it may start."""
+        with self._lock:
+            self._next = max(self._next, time.monotonic()) + self._gap
+            return self._next - self._credit
+
+    def wait(self, control: Control) -> None:
+        start = self.count()
+        try:
+            while (remaining := start - time.monotonic()) > 0:
+                control.sleep(remaining)
+        except DownloadCancelled:
+            with self._lock:
+                self._next -= self._gap  # it was never sent
+            raise
+
+
 class SpeedMeter:
     """Transfer rate over the last few seconds; falls to zero on a stall."""
 
