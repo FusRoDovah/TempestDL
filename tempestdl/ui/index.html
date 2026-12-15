@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" class="tempest-scroll">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempestDL</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div id="app-shell" data-status="idle" class="relative min-h-screen overflow-hidden flex flex-col">
+
+    <!-- Animated Reincarnated as a Slime (Tempest Magicule & Rimuru Silhouette) Background Ornaments -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-25">
+      <!-- Top-Right Great Sage Magic Circle + Rimuru Slime Ornament -->
+      <svg viewBox="0 0 520 520" class="absolute -top-24 -right-24 w-[520px] h-[520px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="magic-ring-outer" stroke="var(--slime-color)" stroke-width="1.2" stroke-opacity="0.55">
+          <circle cx="260" cy="260" r="220" stroke-dasharray="10 8"></circle>
+          <circle cx="260" cy="260" r="196" stroke-opacity="0.35"></circle>
+          <polygon points="260,52 440,364 80,364" stroke-opacity="0.3"></polygon>
+          <polygon points="260,468 440,156 80,156" stroke-opacity="0.3"></polygon>
+        </g>
+        <g class="magic-ring-inner" stroke="var(--slime-secondary)" stroke-width="1.2" stroke-opacity="0.5">
+          <circle cx="260" cy="260" r="142" stroke-dasharray="4 10"></circle>
+          <rect x="160" y="160" width="200" height="200" rx="16" stroke-opacity="0.25"></rect>
+        </g>
+        <!-- Floating Magicule Orbs -->
+        <circle class="magicule-orb" cx="120" cy="140" r="5" fill="var(--slime-color)"></circle>
+        <circle class="magicule-orb" style="animation-delay: 0.8s" cx="390" cy="120" r="4" fill="var(--slime-secondary)"></circle>
+        <circle class="magicule-orb" style="animation-delay: 1.5s" cx="410" cy="360" r="6" fill="var(--slime-color)"></circle>
+      </svg>
+
+      <!-- Bottom-Left Animated Rimuru Slime Emblem -->
+      <svg viewBox="0 0 360 280" class="absolute -bottom-10 -left-10 w-[340px] h-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="slime-ornament-body">
+          <!-- Outer luminous aura -->
+          <path d="M52 195C42 135 96 68 180 68C264 68 318 135 308 195C298 242 246 254 180 254C114 254 62 242 52 195Z" fill="var(--slime-color)" fill-opacity="0.12" stroke="var(--slime-color)" stroke-width="2" stroke-opacity="0.6"></path>
+          <!-- Inner slime dome -->
+          <path d="M74 192C66 144 110 92 180 92C250 92 294 144 286 192C278 228 234 238 180 238C126 238 82 228 74 192Z" fill="var(--slime-color)" fill-opacity="0.2"></path>
+          <!-- Rimuru anime eye curves -->
+          <path d="M132 162C140 154 152 154 160 162" stroke="var(--slime-color)" stroke-width="3.5" stroke-linecap="round"></path>
+          <path d="M200 162C208 154 220 154 228 162" stroke="var(--slime-color)" stroke-width="3.5" stroke-linecap="round"></path>
+          <!-- Specular slime highlight -->
+          <ellipse cx="136" cy="120" rx="22" ry="9" transform="rotate(-18 136 120)" fill="var(--slime-color)" fill-opacity="0.35"></ellipse>
+        </g>
+        <circle class="magicule-orb" style="animation-delay: 0.4s" cx="76" cy="88" r="5" fill="var(--slime-color)"></circle>
+        <circle class="magicule-orb" style="animation-delay: 1.2s" cx="288" cy="74" r="4" fill="var(--slime-secondary)"></circle>
+      </svg>
+    </div>
+
+    <!-- Top Navigation / Tactical HUD Header -->
+    <header class="relative z-10 border-b border-dark-outline-variant bg-dark-surface-container-lowest/90">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark & Slime Core -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-dark-surface-container-high border status-accent-border flex items-center justify-center">
+            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 21C3 14 9 7 16 7C23 7 29 14 28 21C27 26 22 27 16 27C10 27 5 26 4 21Z" fill="var(--slime-color)" fill-opacity="0.28" stroke="var(--slime-color)" stroke-width="1.8"></path>
+              <path d="M11 17C12 16 13.5 16 14.5 17" stroke="var(--slime-color)" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M17.5 17C18.5 16 20 16 21 17" stroke="var(--slime-color)" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-dark-on-surface">TempestDL</h1>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-label-sm status-accent-text font-mono" id="version-badge">
+                GREAT SAGE
+              </span>
+            </div>
+            <p class="text-body-sm text-dark-on-surface-variant">
+              Music Playlist, Track &amp; YouTube Split-Stream Engine
+            </p>
+          </div>
+        </div>
+
+        <!-- Status-Reactive Mode Switcher + Notification Trigger -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-dark-surface-container border border-dark-outline-variant" role="group" aria-label="Engine status">
+            <span class="px-gutter-sm text-label-sm text-dark-on-surface-variant">Status:</span>
+            <button type="button" data-status-btn="downloading" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+              Downloading
+            </button>
+            <button type="button" data-status-btn="idle" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+              Idle
+            </button>
+            <button type="button" data-status-btn="paused" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+              Paused
+            </button>
+            <button type="button" data-status-btn="complete" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+              Complete
+            </button>
+          </div>
+
+          <button type="button" id="trigger-toast-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading">
+            <span class="material-symbols-outlined text-headline-md status-accent-text" aria-hidden="true">notifications_active</span>
+            <span class="text-label-lg">Test Alert</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left 8 Columns: URL Intake + Unified Downloading Box (spaced with gap-gutter-xl) -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+        <!-- URL Intake Card -->
+        <section aria-labelledby="intake-heading" class="p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined status-accent-text" aria-hidden="true">bolt</span>
+              <h2 id="intake-heading" class="font-headline text-headline-md text-dark-on-surface">
+                URL Intake &amp; Stream Mode
+              </h2>
+            </div>
+
+            <!-- Source Mode Tabs with Icons -->
+            <div class="flex items-center gap-gutter-xs p-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant" role="tablist" aria-label="Download source type">
+              <button type="button" role="tab" aria-selected="true" data-mode-tab="music" class="mode-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-label-sm font-medium bg-dark-surface-container-high text-dark-on-surface border status-accent-border">
+                <span class="material-symbols-outlined text-body-md status-accent-text" aria-hidden="true">queue_music</span>
+                <span>Music / Playlist</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-mode-tab="youtube" class="mode-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-md text-neon-violet" aria-hidden="true">smart_display</span>
+                <span class="material-symbols-outlined text-body-md text-neon-violet" aria-hidden="true">audiotrack</span>
+                <span>YouTube + Audio</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- URL Input + Queue & Queue Next Actions -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm">
+            <label class="flex-1 flex flex-col gap-gutter-xs">
+              <span class="text-label-lg text-dark-on-surface">Track, Playlist, or YouTube URL</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-dark-on-surface-variant">link</span>
+                <input id="url-input" type="url" spellcheck="false" autocomplete="off" placeholder="Paste a Spotify or YouTube URL..." inputmode="url" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-md focus:border-status-downloading focus:ring-1 focus:ring-status-downloading focus:outline-none">
+              </div>
+            </label>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button id="queue-next-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">vertical_align_top</span>
+                <span class="text-label-lg">Queue Next</span>
+              </button>
+
+              <button id="queue-url-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary-container text-dark-on-primary-container font-label font-medium transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">download</span>
+                <span class="text-label-lg">Queue</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Format, Clickable Grayish Path Box | Audio Split : Path & Visible Audio Split Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant/50">
+            <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+              <!-- Clickable Grayish Path Box -->
+              <button type="button" id="clickable-path-box" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high border border-dark-outline-variant hover:border-status-downloading transition-colors duration-state-change cursor-pointer" title="Click to focus target folder">
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">folder</span>
+                <span id="path-preview" class="truncate max-w-[16rem] font-mono text-mono-sm text-dark-on-surface">
+                  ~/Music/TempestDL/&lt;Playlist&gt;/
+                </span>
+              </button>
+
+              <!-- Vertical Divider Line | -->
+              <span aria-hidden="true" class="w-px h-5 bg-dark-outline-variant"></span>
+
+              <!-- Audio Icon + Split : Path -->
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md text-neon-violet" aria-hidden="true">audiotrack</span>
+                <span id="split-preview" class="truncate max-w-[16rem] font-mono text-mono-sm text-dark-on-surface-variant">
+                  Split : <span class="text-dark-on-surface">~/Videos/TempestDL/Audio</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Visible Audio Split Toggle + Quality Badge -->
+            <div class="flex items-center gap-gutter-md">
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                <span class="text-label-sm text-dark-on-surface-variant">Audio Split</span>
+                <button id="intake-split-toggle" data-setting="split_audio" type="button" role="switch" aria-checked="true" aria-label="Toggle Audio Split" class="toggle-btn relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+                  <span class="toggle-thumb pointer-events-none inline-block h-4 w-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+                </button>
+              </label>
+
+              <span id="quality-badge" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high font-mono text-mono-sm status-accent-text">
+                FLAC 24-bit · 1080p60 MP4
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Unified Downloading Box (All Downloading-Related Elements) -->
+        <section aria-labelledby="batch-heading" class="p-gutter-lg rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-lg">
+          <!-- Top Bar: 3 Progress Bars (Current Total + Active #1 + Active #2) & Telemetry -->
+          <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 id="batch-heading" class="font-headline text-headline-md text-dark-on-surface">
+                  Active Downloads &amp; Batch Telemetry
+                </h2>
+                <p id="batch-subtitle" class="text-body-sm text-dark-on-surface-variant">
+                  
+                </p>
+              </div>
+
+              <button id="pause-all-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-paused">
+                <span data-part="icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">pause_circle</span>
+                <span data-part="label" class="text-label-lg">Pause All</span>
+              </button>
+            </div>
+
+            <!-- 3 Top Progress Bars -->
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Bar 1 (Main): Current Total -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span id="total-status-label" class="text-label-lg font-medium status-accent-text">
+                    1. Current Total — Magicule Stream Active
+                  </span>
+                  <div class="flex items-center gap-gutter-md font-mono text-mono-md tabular-nums">
+                    <span id="total-speed" class="text-dark-on-surface">0.0 MB/s</span>
+                    <span id="total-eta" class="text-dark-on-surface-variant">ETA --:--</span>
+                    <span id="total-percent" class="status-accent-text">0.0%</span>
+                  </div>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden p-0.5">
+                  <div id="total-progress-fill" class="h-full rounded-full status-accent-bg transition-all duration-300" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Bar 2 & Bar 3: Active Stream #1 & Active Stream #2 (White bars) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+                <div class="active-stream flex flex-col gap-gutter-xs min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-part="name" class="truncate font-mono text-mono-sm text-dark-on-surface-variant"></span>
+                    <span data-part="info" class="shrink-0 font-mono text-mono-sm text-dark-on-surface tabular-nums"></span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div data-part="fill" class="h-full rounded-full bg-dark-on-surface transition-all duration-300" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <div class="active-stream flex flex-col gap-gutter-xs min-w-0">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-part="name" class="truncate font-mono text-mono-sm text-dark-on-surface-variant"></span>
+                    <span data-part="info" class="shrink-0 font-mono text-mono-sm text-dark-on-surface tabular-nums"></span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div data-part="fill" class="h-full rounded-full bg-dark-on-surface transition-all duration-300" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Compact Telemetry Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-xs">
+              <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant/60">
+                <span class="text-label-sm text-dark-on-surface-variant block">Active Slots</span>
+                <span id="metric-slots" class="font-mono text-mono-md text-dark-on-surface tabular-nums">0 / 4</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant/60">
+                <span class="text-label-sm text-dark-on-surface-variant block">Transferred</span>
+                <span id="metric-transferred" class="font-mono text-mono-md text-dark-on-surface tabular-nums">0 MB</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant/60">
+                <span class="text-label-sm text-dark-on-surface-variant block">Rate Limit</span>
+                <span id="metric-rate" class="font-mono text-mono-md text-dark-on-surface tabular-nums">15.0 MB/s</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant/60">
+                <span class="text-label-sm text-dark-on-surface-variant block">Playlists Foldering</span>
+                <span id="metric-folder" class="font-mono text-mono-md text-status-complete">Own Folder</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Queue Header (Clear Finished moved here) -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <h3 id="queue-heading" class="font-headline text-headline-md text-dark-on-surface">
+                Download Queue
+              </h3>
+              <span id="queue-count-label" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+                0 items
+              </span>
+            </div>
+
+            <button id="clear-done-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-complete">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cleaning_services</span>
+              <span class="text-label-lg">Clear Finished</span>
+            </button>
+          </div>
+
+          <!-- Scrollable Download Queue List with Dividing-Line Sections (Running, Paused, Failed, Finished) -->
+          <div id="queue-list" class="max-h-[600px] overflow-y-auto tempest-scroll pr-gutter-sm flex flex-col gap-gutter-md">
+            <p id="queue-empty" class="py-gutter-xl text-center text-body-md text-dark-on-surface-variant">
+              The queue is empty. Paste a Spotify or YouTube link above to start.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 4 Columns: Engine Settings -->
+      <aside aria-labelledby="settings-heading" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+        <!-- Storage, Separate Target Locations, Diskspace, Overwrite & Advanced Conversion -->
+        <section class="p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined status-accent-text" aria-hidden="true">folder_managed</span>
+            <h2 id="settings-heading" class="font-headline text-headline-md text-dark-on-surface">
+              Storage &amp; Quality
+            </h2>
+          </div>
+
+          <!-- Music & Other Sources Target Location + Diskspace + Overwrite on right -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="text-label-sm text-dark-on-surface-variant">Music &amp; Playlist Location</span>
+              <span class="font-mono text-mono-sm text-status-complete tabular-nums" data-disk="music_dir"></span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input id="target-location-input" data-setting="music_dir" type="text" aria-label="Music and Playlist target location" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus:ring-1 focus:ring-status-downloading focus:outline-none">
+              <button type="button" data-browse="music_dir" aria-label="Choose folder" title="Choose folder" class="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant hover:border-status-downloading hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
+              </button>
+              <label class="inline-flex items-center gap-gutter-xs shrink-0 cursor-pointer">
+                <input id="music-overwrite-cb" data-setting="music_overwrite" type="checkbox" class="rounded-[4px] bg-dark-surface-container-lowest border-dark-outline-variant text-status-downloading focus:ring-status-downloading">
+                <span class="text-label-sm text-status-overwrite">Overwrite</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- YouTube Target Location + Diskspace + Overwrite on right -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="text-label-sm text-dark-on-surface-variant">YouTube Target Location</span>
+              <span class="font-mono text-mono-sm text-status-complete tabular-nums" data-disk="video_dir"></span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input id="yt-location-input" data-setting="video_dir" type="text" aria-label="YouTube target location" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus:ring-1 focus:ring-status-downloading focus:outline-none">
+              <button type="button" data-browse="video_dir" aria-label="Choose folder" title="Choose folder" class="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant hover:border-status-downloading hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
+              </button>
+              <label class="inline-flex items-center gap-gutter-xs shrink-0 cursor-pointer">
+                <input id="yt-overwrite-cb" data-setting="video_overwrite" type="checkbox" class="rounded-[4px] bg-dark-surface-container-lowest border-dark-outline-variant text-status-downloading focus:ring-status-downloading">
+                <span class="text-label-sm text-status-overwrite">Overwrite</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Playlist -> Own Folder Toggle -->
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer pt-gutter-xs border-t border-dark-outline-variant/50">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="text-body-md text-dark-on-surface">Playlist becomes own folder</span>
+              <span class="text-body-sm text-dark-on-surface-variant">Groups playlist tracks into a dedicated subfolder automatically.</span>
+            </div>
+            <button id="playlist-folder-toggle" data-setting="playlist_folder" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+              <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+
+          <!-- Folder picture toggle -->
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer pt-gutter-sm border-t border-dark-outline-variant/50">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="text-body-md text-dark-on-surface">Playlist picture as folder icon</span>
+              <span class="text-body-sm text-dark-on-surface-variant">Shows the playlist or album picture on its own folder in Explorer.</span>
+            </div>
+            <button id="folder-cover-toggle" data-setting="folder_cover" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+              <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+
+          <!-- Beets metadata toggle -->
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer pt-gutter-sm border-t border-dark-outline-variant/50">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="text-body-md text-dark-on-surface">Fix metadata with Beets</span>
+              <span class="text-body-sm text-dark-on-surface-variant">Corrects title, artist and credits from MusicBrainz after each download.</span>
+            </div>
+            <button id="beets-toggle" data-setting="fix_metadata" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+              <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+
+          <!-- Audio & Video Quality Settings -->
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant/50">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-dark-on-surface-variant">Audio Quality</span>
+              <select id="audio-quality-select" data-setting="audio_quality" class="w-full px-gutter-sm py-gutter-sm rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-dark-on-surface-variant">YouTube Video</span>
+              <select id="video-quality-select" data-setting="video_quality" class="w-full px-gutter-sm py-gutter-sm rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+            </label>
+          </div>
+
+          <!-- Advanced Conversion & Compression Toggle (Adds extra elements when ON) -->
+          <div class="pt-gutter-sm border-t border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span class="text-body-md text-dark-on-surface">Advanced Conversion &amp; Compression</span>
+              <button id="advanced-conv-toggle" data-setting="advanced" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <div id="advanced-conv-panel" class="grid grid-cols-2 gap-gutter-sm p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant/60">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-sm text-dark-on-surface-variant">Video Codec</span>
+                <select data-setting="video_codec" class="w-full px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-sm text-dark-on-surface-variant">Compression</span>
+                <select data-setting="compression" class="w-full px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+              </label>
+              <label class="col-span-2 flex items-center justify-between gap-gutter-sm pt-gutter-xs cursor-pointer">
+                <span class="text-body-sm text-dark-on-surface-variant">Normalize Audio Loudness (-14 LUFS)</span>
+                <input data-setting="normalize" type="checkbox" class="rounded-[4px] bg-dark-surface-container-lowest border-dark-outline-variant text-status-downloading focus:ring-status-downloading">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- YouTube Split Audio & Stream Settings (One long Box with dividing lines) -->
+        <section class="p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-neon-violet" aria-hidden="true">call_split</span>
+            <h2 class="font-headline text-headline-md text-dark-on-surface">
+              YouTube Stream &amp; Split
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-dark-on-surface-variant">Stream Mode</span>
+            <!-- One long Box with dividing Lines inbetween -->
+            <div class="grid grid-cols-3 rounded overflow-hidden border border-dark-outline-variant divide-x divide-dark-outline-variant bg-dark-surface-container-lowest">
+              <button type="button" data-stream-mode="Video + Audio" class="yt-stream-btn px-gutter-sm py-gutter-sm text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+                Video + Audio
+              </button>
+              <button type="button" data-stream-mode="Video Only" class="yt-stream-btn px-gutter-sm py-gutter-sm text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+                Video Only
+              </button>
+              <button type="button" data-stream-mode="Audio Only" class="yt-stream-btn px-gutter-sm py-gutter-sm text-label-sm font-medium text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+                Audio Only
+              </button>
+            </div>
+          </div>
+
+          <!-- Save audio alongside video in split folder -->
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer pt-gutter-sm border-t border-dark-outline-variant/50">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="text-body-md text-dark-on-surface">Split audio into /Audio folder</span>
+              <span class="text-body-sm text-dark-on-surface-variant">Saves standalone audio alongside the video inside a dedicated split folder.</span>
+            </div>
+            <button id="split-audio-toggle" data-setting="split_audio" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+              <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+        </section>
+
+        <!-- Bandwidth (with Unit Dropdown), Simultaneous Limit & Notifications (Icon + Sound Dropdown) -->
+        <section class="p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined status-accent-text" aria-hidden="true">tune</span>
+            <h2 class="font-headline text-headline-md text-dark-on-surface">
+              Limits &amp; Notifications
+            </h2>
+          </div>
+
+          <!-- Download Rate Limit + Unit Dropdown (MByte, MBit, KByte, KBit) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="text-label-lg text-dark-on-surface">Download Rate Limit</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span id="rate-limit-value" class="font-mono text-mono-sm status-accent-text tabular-nums">15.0</span>
+                <select id="rate-unit-select" data-setting="rate_unit" aria-label="Download rate unit" class="px-gutter-xs py-0.5 rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none">
+                  <option value="MB/s" selected>MB/s (MByte)</option>
+                  <option value="Mbps">Mbps (Mbit)</option>
+                  <option value="KB/s">KB/s (KByte)</option>
+                  <option value="Kbps">Kbps (Kbit)</option>
+                </select>
+              </div>
+            </div>
+            <input id="rate-limit-slider" data-setting="rate_value" type="range" min="1" max="100" value="15" class="w-full accent-status-downloading cursor-pointer">
+            <div class="flex items-center justify-between text-dark-on-surface-variant font-mono">
+              <span id="rate-min-label" class="text-mono-sm">1 MB/s</span>
+              <span id="rate-max-label" class="text-mono-sm">100 MB/s</span>
+            </div>
+          </div>
+
+          <!-- Simultaneous Limit -->
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant/50">
+            <div>
+              <span class="text-body-md text-dark-on-surface block">Simultaneous Downloads</span>
+              <span class="text-body-sm text-dark-on-surface-variant">Max parallel streams</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="sim-dec" aria-label="Decrease simultaneous downloads" class="w-8 h-8 rounded bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-md hover:border-status-downloading">-</button>
+              <span id="sim-limit-value" class="font-mono text-mono-md w-6 text-center tabular-nums">4</span>
+              <button type="button" id="sim-inc" aria-label="Increase simultaneous downloads" class="w-8 h-8 rounded bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-md hover:border-status-downloading">+</button>
+            </div>
+          </div>
+
+          <!-- Completion Notification with Icon & Sound Dropdown -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant/50">
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md status-accent-text" aria-hidden="true">notifications</span>
+                <span class="text-body-md text-dark-on-surface">Completion Notifications</span>
+              </span>
+              <button id="notif-toggle" data-setting="notifications" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
+                <span class="text-body-sm">Sound</span>
+              </span>
+              <select id="notif-sound-select" data-setting="notif_sound" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+            </label>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+
+    <!-- Red Cancel Download Confirmation Popup Modal -->
+    <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden class="fixed inset-0 z-40 flex items-center justify-center p-gutter-md bg-dark-surface-container-lowest/80">
+      <div class="w-full max-w-md p-gutter-lg rounded-md bg-dark-surface-container border border-status-error shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-status-error text-headline-lg" aria-hidden="true">warning</span>
+          <h3 id="cancel-modal-title" class="font-headline text-headline-md text-dark-on-surface">
+            Cancel Download?
+          </h3>
+        </div>
+        <p id="cancel-modal-desc" class="text-body-md text-dark-on-surface-variant">
+          Are you sure you want to cancel and remove this download from the queue? Partial files will be discarded.
+        </p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-modal-keep" type="button" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label">
+            <span class="text-label-lg">Keep Downloading</span>
+          </button>
+          <button id="cancel-modal-confirm" type="button" class="px-gutter-md py-gutter-sm rounded bg-status-error text-dark-on-error font-label font-medium hover:opacity-90">
+            <span class="text-label-lg">Cancel Download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Floating Notification Toast -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-30 max-w-md">
+      <!-- COMPONENT: toast-success -->
+      <div id="live-toast" role="status" aria-live="polite" hidden class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-high border border-status-complete text-dark-on-surface shadow-lg">
+        <span id="toast-icon" class="material-symbols-outlined text-status-complete" aria-hidden="true">check_circle</span>
+        <span id="toast-message" class="text-body-md"></span>
+        <button id="dismiss-toast-btn" type="button" aria-label="Dismiss feedback" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  </body></html>
