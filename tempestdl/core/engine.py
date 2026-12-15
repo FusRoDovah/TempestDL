@@ -11,7 +11,7 @@ from typing import Any, Callable
 
 from yt_dlp.utils import DownloadCancelled
 
-from tempestdl.core import paths, planner
+from tempestdl.core import cuts, paths, planner
 from tempestdl.core.control import Cancelled, Control, RateLimiter
 from tempestdl.core.errors import DownloadFailure, describe
 from tempestdl.core.models import Job, JobState, Task, TaskState
@@ -25,6 +25,7 @@ from tempestdl.sources import find_source
 log = logging.getLogger(__name__)
 
 ATTEMPTS = 3
+RESOLVERS = 4  # links read at the same time
 FINISHERS = 2  # conversions and tag fixes running next to the downloads
 
 
@@ -40,6 +41,7 @@ class Engine:
         self._lock = threading.RLock()
         self._active: set[str] = set()     # tasks holding a download slot
         self._resolving: set[str] = set()  # jobs whose URL is being read
+        self._resolve_gate = threading.Semaphore(RESOLVERS)
         self._finish_queue: queue.Queue[tuple[Job, Task, Context, Transferred]] = queue.Queue()
         self._limiter = RateLimiter(settings.get().rate_bytes)
         self._limit = settings.get().max_parallel
@@ -56,16 +58,42 @@ class Engine:
 
     # Queue operations ---------------------------------------------------
 
-    def add(self, url: str, mode: str, front: bool = False) -> Job:
+    def add(self, url: str, mode: str, front: bool = False, title: str = "") -> Job:
+        """`title` is only shown until the link has been read."""
         source = find_source(url.strip())
         if source.name == "spotify":
             mode = "music"  # there is no video to get
-        job = Job(url.strip(), mode, planner.freeze(self._settings.get()), provider=source.name)
+        job = Job(url.strip(), mode, planner.freeze(self._settings.get()), provider=source.name,
+                  title=title)
         with self._lock:
             self._join_batch(job)
             self.jobs.insert(0 if front else len(self.jobs), job)
             self._resolve(job)
         return job
+
+    def add_playlists(self, items: list[tuple[str, str]], front: bool) -> None:
+        """Queue many (url, title) at once, in the given order."""
+        with self._lock:
+            for url, title in reversed(items) if front else items:
+                self.add(url, "music", front, title)
+
+    def add_cut(self, source: Path, parts: list[list[float]], separate: bool, video: bool) -> Job:
+        """Cuts go first: the user is waiting for them and they need no download."""
+        with self._lock:
+            taken = [task.target for job in self.jobs for task in job.tasks
+                     if task.state is not TaskState.DONE]
+            job = cuts.plan(source, parts, separate, video,
+                            planner.freeze(self._settings.get()), taken)
+            self._join_batch(job)
+            self.jobs.insert(0, job)
+            self._changed()
+        return job
+
+    def file_of(self, task_id: str) -> Path | None:
+        """The finished file of a task."""
+        with self._lock:
+            return next((Path(task.target) for job in self.jobs for task in job.tasks
+                         if task.id == task_id and task.state is TaskState.DONE), None)
 
     def pause(self, job_id: str) -> None:
         with self._lock:
@@ -194,7 +222,11 @@ class Engine:
         failure = None
         found = None
         try:
-            found = find_source(job.url).resolve(job.url)
+            with self._resolve_gate:
+                if job not in self.jobs:  # removed while it was waiting
+                    self._resolving.discard(job.id)
+                    return
+                found = find_source(job.url).resolve(job.url)
         except Exception as exc:
             log.warning("Could not resolve %s", job.url, exc_info=True)
             failure = describe(exc)

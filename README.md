@@ -18,6 +18,30 @@ Required: Windows 10/11, [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) and
 [Deno](https://deno.com), either on `PATH` or as `ffmpeg.exe`, `ffprobe.exe` and `deno.exe` in a
 `bin` folder next to the program. From source also Python 3.11 or newer.
 
+## Many playlists at once
+
+Paste the link to a Spotify profile (in Spotify: profile → ⋯ → Share → Copy link to profile) and
+tick the playlists to download. No login is needed, but only public playlists that are shown on
+the profile can be listed. Liked Songs cannot be read; copy them into a playlist first.
+
+## Cutting files
+
+The scissors on a finished download, or **Cut a File** for any other audio or video file, open the
+cut panel. Drag over the timeline to mark as many segments as you like, choose whether to remove
+them or keep only them, listen to the result and save it as one file or as separate files. New
+files are written next to the original, which is never changed.
+
+| Key | |
+| --- | --- |
+| Space / P | Play the original / the result |
+| I / O | Start / end a segment at the play position |
+| ← → | Jump 2 seconds, with Shift 0.1 seconds |
+| Delete | Delete the selected segment |
+| Ctrl + mouse wheel | Zoom |
+
+MP3 and AAC are cut without encoding again, accurate to about 0.03 seconds. FLAC and WAV are cut
+exactly and without loss. Videos are encoded again, because only that allows exact cuts.
+
 ## Good to know
 
 - YouTube streams are lossy (about 130 kbit/s Opus). FLAC avoids a second loss but does not add
@@ -41,7 +65,8 @@ Partial downloads are in `%LOCALAPPDATA%\TempestDL`.
 | --- | --- |
 | `tempestdl/core` | Queue engine, settings, data models, file planning. Knows nothing about the UI. |
 | `tempestdl/sources` | Turns a URL into tracks: `spotify.py`, `youtube.py` |
-| `tempestdl/pipeline` | Produces files: matching, download, conversion, tagging, Beets |
+| `tempestdl/pipeline` | Produces files: matching, download, conversion, tagging, Beets, cutting |
+| `tempestdl/editor` | Serves the cut panel: preview and waveform of one local file |
 | `tempestdl/system` | Windows parts: notifications, sounds, external programs |
 | `tempestdl/ui` | Interface (HTML, CSS, JavaScript modules) |
 | `tempestdl/bridge.py` | The only connection between UI and engine |
@@ -57,6 +82,7 @@ Extending:
 ```
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\python -m pytest
+node --test tests/segments.test.mjs
 build.bat                                               # builds dist\TempestDL
 cd tools\ui && npm install && npm run build              # only after changing CSS classes
 ```

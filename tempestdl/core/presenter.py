@@ -13,7 +13,7 @@ _AUDIO_BYTES_PER_SECOND = 16_000  # typical YouTube audio, used until the size i
 def _size(task: Task) -> int:
     if task.state is TaskState.DONE or task.total:
         return task.total
-    if task.kind is not TaskKind.YT_VIDEO and task.track.duration:
+    if task.kind not in (TaskKind.YT_VIDEO, TaskKind.CUT) and task.track.duration:
         return int(task.track.duration * _AUDIO_BYTES_PER_SECOND)
     return 0
 
@@ -32,6 +32,8 @@ def _average(tasks: list[Task]) -> float:
 
 def _quality(job: Job) -> str:
     options = job.options
+    if job.mode == "cut":
+        return "Cut" if len(job.tasks) == 1 else f"Cut into {len(job.tasks)} files"
     audio = options.audio_quality
     if job.mode == "music" or options.stream_mode == "Audio Only":
         return audio
@@ -66,6 +68,7 @@ def _job(job: Job, expanded: bool) -> dict[str, Any]:
         "stage": running[0].stage if len(running) == 1 else "",
         "error": job.error or (failed[0].error if failed else ""),
         "network": "network" in (job.error_kind, *(task.error_kind for task in failed)),
+        "file": job.tasks[0].id if len(job.tasks) == 1 and job.state is JobState.DONE else "",
         "streams": [_stream(t, speeds.get(t.id, 0.0)) for t in job.tasks] if expanded else None,
     }
 

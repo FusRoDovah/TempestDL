@@ -14,6 +14,7 @@ class TaskKind(StrEnum):
     SPOTIFY_TRACK = "spotify_track"
     YT_AUDIO = "yt_audio"
     YT_VIDEO = "yt_video"
+    CUT = "cut"  # `track.url` is the path of a local file
 
 
 class TaskState(StrEnum):
@@ -120,6 +121,7 @@ class Task:
     note: str = ""
     match_url: str = ""
     match_label: str = ""
+    keep: list[list[float]] = field(default_factory=list)  # cuts only: [start, end] in seconds
     # Runtime only
     control: Control = field(default_factory=Control, repr=False)
     meter: SpeedMeter = field(default_factory=SpeedMeter, repr=False)
@@ -145,7 +147,7 @@ class Job:
     """One queue entry, created from one URL."""
 
     url: str
-    mode: str  # "music" or "youtube"
+    mode: str  # "music", "youtube" or "cut"
     options: JobOptions
     id: str = field(default_factory=new_id)
     title: str = ""

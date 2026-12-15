@@ -249,3 +249,28 @@ def test_only_playlist_folders_get_a_picture(setup, url, changes, expected):
     time.sleep(0.05)
     assert len(handler.pictures) == expected
     assert tmp / "music" not in handler.pictures
+
+
+def test_many_playlists_keep_their_order_and_are_read_a_few_at_a_time(setup, monkeypatch):
+    build, handler, *_ = setup
+    handler.gate.set()
+    running, peak, lock = [0], [0], threading.Lock()
+
+    class SlowSource(FakeSource):
+        def resolve(self, url):
+            with lock:
+                running[0] += 1
+                peak[0] = max(peak[0], running[0])
+            time.sleep(0.02)
+            with lock:
+                running[0] -= 1
+            return super().resolve(url)
+
+    monkeypatch.setattr(engine_module, "find_source", lambda url: SlowSource())
+    engine = build()
+    engine.add("z/1", "music")
+    engine.add_playlists([(f"{name}/1", name.upper()) for name in "abcdefghij"], front=True)
+    assert [job.url[0] for job in engine.jobs] == list("abcdefghijz")
+    assert engine.jobs[9].title == "J"
+    wait_for(lambda: all(job.state is JobState.DONE for job in engine.jobs))
+    assert peak[0] <= engine_module.RESOLVERS

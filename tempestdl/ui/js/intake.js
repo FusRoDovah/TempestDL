@@ -1,6 +1,7 @@
 // URL field, source tabs and the two queue buttons.
 
 import { call } from './api.js';
+import { pickPlaylists } from './picker.js';
 import { toast } from './toast.js';
 
 const input = document.getElementById('url-input');
@@ -35,7 +36,12 @@ async function submit(front) {
   }
   buttons.forEach((btn) => { btn.disabled = true; });
   try {
-    await call('add', url, mode, front);
+    if (await call('add', url, mode, front) === 'profile') {
+      toast('Reading the profile...');
+      await pickPlaylists(url, front);
+      input.value = '';
+      return;
+    }
     input.value = '';
     toast(front ? 'Added to the front of the queue' : 'Added to the download queue');
   } catch (error) {

@@ -287,16 +287,23 @@
               </span>
             </div>
 
-            <button id="clear-done-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-complete">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cleaning_services</span>
-              <span class="text-label-lg">Clear Finished</span>
-            </button>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="cut-file-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">content_cut</span>
+                <span class="text-label-lg">Cut a File</span>
+              </button>
+              <button id="clear-done-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-complete">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cleaning_services</span>
+                <span class="text-label-lg">Clear Finished</span>
+              </button>
+            </div>
           </div>
 
           <!-- Scrollable Download Queue List with Dividing-Line Sections (Running, Paused, Failed, Finished) -->
           <div id="queue-list" class="max-h-[600px] overflow-y-auto tempest-scroll pr-gutter-sm flex flex-col gap-gutter-md">
             <p id="queue-empty" class="py-gutter-xl text-center text-body-md text-dark-on-surface-variant">
               The queue is empty. Paste a Spotify or YouTube link above to start.
+              The link to a Spotify profile lists its public playlists to choose from.
             </p>
           </div>
         </section>
@@ -525,6 +532,159 @@
 
       </aside>
     </main>
+
+    <!-- Cut Panel: player, timeline and segments of one local file -->
+    <div id="cut-panel" role="dialog" aria-modal="true" aria-labelledby="cut-heading" hidden class="fixed inset-0 z-20 flex items-center justify-center p-gutter-lg bg-dark-surface-container-lowest/90">
+      <div class="w-full max-w-6xl max-h-full p-gutter-lg rounded-md bg-dark-surface-container border status-accent-border shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-headline-lg status-accent-text" aria-hidden="true">content_cut</span>
+            <h2 id="cut-heading" class="font-headline text-headline-md text-dark-on-surface shrink-0">Cut Segments</h2>
+            <span id="cut-name" class="truncate font-mono text-mono-sm text-dark-on-surface-variant"></span>
+          </div>
+          <button id="cut-close" type="button" title="Close" aria-label="Close" class="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded bg-dark-surface-container-high border border-dark-outline-variant hover:border-status-downloading">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+            </button>
+        </div>
+
+        <!-- Only this part scrolls: the save button always stays visible -->
+        <div id="cut-body" class="min-h-0 -mr-gutter-sm pr-gutter-sm overflow-y-auto tempest-scroll flex flex-col gap-gutter-md">
+        <div id="cut-stage" class="shrink-0 rounded bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden cursor-pointer">
+          <video id="cut-media" preload="auto" class="block w-full h-[30vh] object-contain"></video>
+        </div>
+        <p id="cut-busy" role="status" hidden class="text-center font-mono text-mono-sm text-status-paused"></p>
+
+        <div class="relative shrink-0">
+          <div id="cut-scroll" class="overflow-x-auto tempest-scroll rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+            <div id="cut-track" class="relative h-24 touch-none select-none">
+              <canvas id="cut-canvas" class="sticky left-0 block h-full pointer-events-none"></canvas>
+              <div id="cut-mark" hidden class="absolute inset-y-0 w-0.5 bg-status-paused pointer-events-none"></div>
+              <div id="cut-playhead" class="absolute inset-y-0 w-0.5 bg-status-downloading pointer-events-none"></div>
+            </div>
+          </div>
+          <p id="cut-wave-note" hidden class="absolute inset-0 flex items-center justify-center font-mono text-mono-sm text-dark-on-surface-variant pointer-events-none">Reading the waveform...</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="cut-play" type="button" title="Play the original (Space)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+              <span id="cut-play-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+              <span class="text-label-lg">Original</span>
+            </button>
+            <button id="cut-result" type="button" title="Play what will be saved (P)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+              <span id="cut-result-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">play_circle</span>
+              <span class="text-label-lg">Preview Result</span>
+            </button>
+            <span id="cut-time" class="px-gutter-sm font-mono text-mono-md text-dark-on-surface tabular-nums"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="cut-start" type="button" title="Start a segment at the play position (I)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">first_page</span>
+              <span class="text-label-lg">Segment Start</span>
+            </button>
+            <button id="cut-end" type="button" title="End the segment at the play position (O)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">last_page</span>
+              <span class="text-label-lg">Segment End</span>
+            </button>
+            <button id="cut-zoom-out" type="button" title="Zoom out (Ctrl + mouse wheel)" aria-label="Zoom out (Ctrl + mouse wheel)" class="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded bg-dark-surface-container-high border border-dark-outline-variant hover:border-status-downloading">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">zoom_out</span>
+            </button>
+            <button id="cut-zoom-in" type="button" title="Zoom in (Ctrl + mouse wheel)" aria-label="Zoom in (Ctrl + mouse wheel)" class="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded bg-dark-surface-container-high border border-dark-outline-variant hover:border-status-downloading">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">zoom_in</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg pt-gutter-md border-t border-dark-outline-variant/50">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-dark-on-surface">Segments</h3>
+            <p id="cut-empty" class="text-body-md text-dark-on-surface-variant">
+              Drag over the timeline to mark a segment, then drag its edges to adjust it. Mark as many as you like.
+            </p>
+            <div id="cut-list" class="flex flex-col gap-gutter-sm max-h-56 overflow-y-auto tempest-scroll pr-gutter-xs"></div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <fieldset>
+              <legend class="mb-gutter-sm font-title text-title-md text-dark-on-surface">Marked segments</legend>
+              <div class="flex flex-col gap-gutter-sm">
+              <label title="Everything else stays." class="flex items-center gap-gutter-sm cursor-pointer">
+                <input id="cut-remove" type="radio" name="cut-mode" checked class="bg-dark-surface-container-lowest border-dark-outline text-status-downloading focus:ring-status-downloading focus:ring-offset-0">
+                <span class="text-body-md text-dark-on-surface">Remove these parts</span>
+              </label>
+              <label title="Everything else is removed." class="flex items-center gap-gutter-sm cursor-pointer">
+                <input id="cut-keep" type="radio" name="cut-mode" class="bg-dark-surface-container-lowest border-dark-outline text-status-downloading focus:ring-status-downloading focus:ring-offset-0">
+                <span class="text-body-md text-dark-on-surface">Keep only these parts</span>
+              </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="mb-gutter-sm font-title text-title-md text-dark-on-surface">Save as</legend>
+              <div class="flex flex-col gap-gutter-sm">
+              <label title="The remaining parts are joined." class="flex items-center gap-gutter-sm cursor-pointer">
+                <input id="cut-one" type="radio" name="cut-output" checked class="bg-dark-surface-container-lowest border-dark-outline text-status-downloading focus:ring-status-downloading focus:ring-offset-0">
+                <span class="text-body-md text-dark-on-surface">One file</span>
+              </label>
+              <label title="Each remaining part becomes its own file." class="flex items-center gap-gutter-sm cursor-pointer">
+                <input id="cut-separate" type="radio" name="cut-output" class="bg-dark-surface-container-lowest border-dark-outline text-status-downloading focus:ring-status-downloading focus:ring-offset-0">
+                <span class="text-body-md text-dark-on-surface">Separate files</span>
+              </label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-dark-outline-variant/50">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span id="cut-summary" class="font-mono text-mono-md text-dark-on-surface tabular-nums"></span>
+            <span id="cut-note" class="text-body-sm text-dark-on-surface-variant"></span>
+          </div>
+          <button id="cut-save" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary-container text-dark-on-primary-container font-label font-medium transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">content_cut</span>
+            <span class="text-label-lg">Save Cut</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playlist Picker: public playlists of a Spotify profile -->
+    <div id="picker-panel" role="dialog" aria-modal="true" aria-labelledby="picker-heading" hidden class="fixed inset-0 z-20 flex items-center justify-center p-gutter-lg bg-dark-surface-container-lowest/90">
+      <div class="w-full max-w-4xl max-h-full p-gutter-lg rounded-md bg-dark-surface-container border status-accent-border shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-headline-lg status-accent-text" aria-hidden="true">queue_music</span>
+            <h2 id="picker-heading" class="font-headline text-headline-md text-dark-on-surface shrink-0">Choose Playlists</h2>
+            <span id="picker-name" class="truncate font-mono text-mono-sm text-dark-on-surface-variant"></span>
+          </div>
+          <button id="picker-close" type="button" title="Close" aria-label="Close" class="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded bg-dark-surface-container-high border border-dark-outline-variant hover:border-status-downloading">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <label class="inline-flex items-center gap-gutter-sm shrink-0 pl-gutter-sm cursor-pointer">
+            <input id="picker-all" type="checkbox" class="rounded-sm bg-dark-surface-container-lowest border-dark-outline text-status-downloading focus:ring-status-downloading focus:ring-offset-0">
+            <span class="text-body-md text-dark-on-surface">Select all</span>
+          </label>
+          <input id="picker-search" type="search" spellcheck="false" autocomplete="off" placeholder="Search playlists..." aria-label="Search playlists" class="flex-1 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant text-body-md focus:border-status-downloading focus:ring-1 focus:ring-status-downloading focus:outline-none">
+        </div>
+
+        <div id="picker-list" class="min-h-0 overflow-y-auto tempest-scroll pr-gutter-sm grid grid-cols-1 md:grid-cols-2 gap-gutter-sm"></div>
+        <p id="picker-none" hidden class="py-gutter-md text-center text-body-md text-dark-on-surface-variant">No playlist has this name.</p>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-dark-outline-variant/50">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span id="picker-count" class="font-mono text-mono-md text-dark-on-surface tabular-nums"></span>
+            <span class="text-body-sm text-dark-on-surface-variant">Only public playlists that are shown on the profile can be listed.</span>
+          </div>
+          <button id="picker-queue" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary-container text-dark-on-primary-container font-label font-medium transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">download</span>
+            <span class="text-label-lg">Queue Selected</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Red Cancel Download Confirmation Popup Modal -->
     <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden class="fixed inset-0 z-40 flex items-center justify-center p-gutter-md bg-dark-surface-container-lowest/80">

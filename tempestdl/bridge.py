@@ -12,11 +12,14 @@ from pathlib import Path
 from typing import Any, Callable
 
 from tempestdl import __version__
-from tempestdl.core import paths, presenter
+from tempestdl.core import cuts, paths, presenter
 from tempestdl.core.engine import Engine
-from tempestdl.core.errors import describe
+from tempestdl.core.errors import DownloadFailure, describe
 from tempestdl.core.models import Job, JobState
 from tempestdl.core.settings import CHOICES, SettingsStore
+from tempestdl.editor.media_server import MediaServer
+from tempestdl.editor.session import Session
+from tempestdl.sources import find_source, spotify_profile
 from tempestdl.system import notifications, tools
 
 log = logging.getLogger(__name__)
@@ -46,9 +49,16 @@ class Bridge:
         self._events_lock = threading.Lock()
         self._disk: dict[str, int | None] = {}
         self._disk_read = 0.0
+        self._media = MediaServer()
+        self._session: Session | None = None
 
     def _attach(self, window: Any) -> None:
         self._window = window
+
+    def _close(self) -> None:
+        if self._session:
+            self._session.close()
+            self._session = None
 
     def _push(self, kind: str, text: str) -> None:
         with self._events_lock:
@@ -100,8 +110,23 @@ class Bridge:
     # Queue --------------------------------------------------------------
 
     @_reply
-    def add(self, url: str, mode: str, front: bool) -> None:
+    def add(self, url: str, mode: str, front: bool) -> str:
+        """Queue a link. A profile is not queued: the page lets the user choose playlists."""
+        if spotify_profile.matches(url):
+            return "profile"
         self._engine.add(url, "youtube" if mode == "youtube" else "music", bool(front))
+        return "queued"
+
+    @_reply
+    def profile(self, url: str) -> dict[str, Any]:
+        return spotify_profile.read(url)
+
+    @_reply
+    def add_playlists(self, items: list[list[str]], front: bool) -> None:
+        chosen = [(str(url), str(title)) for url, title in items]
+        for url, _ in chosen:
+            find_source(url)  # all or nothing
+        self._engine.add_playlists(chosen, bool(front))
 
     @_reply
     def pause(self, job_id: str) -> None:
@@ -130,6 +155,58 @@ class Bridge:
     @_reply
     def clear_finished(self) -> int:
         return self._engine.clear_finished()
+
+    # Cut panel ----------------------------------------------------------
+
+    def _open(self, file: Path) -> dict[str, Any]:
+        self._close()
+        self._session = Session(file, self._media, paths.temp_dir())
+        return self._session.describe()
+
+    def _opened(self) -> Session:
+        if not self._session:
+            raise DownloadFailure("No file is open")
+        return self._session
+
+    @_reply
+    def cut_open_task(self, task_id: str) -> dict[str, Any]:
+        file = self._engine.file_of(task_id)
+        if not file:
+            raise DownloadFailure("This file is not in the queue any more")
+        return self._open(file)
+
+    @_reply
+    def cut_open_file(self) -> dict[str, Any] | None:
+        import webview
+        patterns = ";".join(f"*{s}" for s in cuts.AUDIO_SUFFIXES + cuts.VIDEO_SUFFIXES)
+        start = paths.expand(self._settings.get().music_dir)
+        chosen = self._window.create_file_dialog(
+            webview.FileDialog.OPEN, directory=str(start) if start.is_dir() else "",
+            file_types=(f"Audio and video ({patterns})",))
+        return self._open(Path(chosen if isinstance(chosen, str) else chosen[0])) if chosen else None
+
+    @_reply
+    def cut_waveform(self) -> list[int]:
+        return self._opened().waveform()
+
+    @_reply
+    def cut_preview(self) -> str:
+        return self._opened().make_preview()
+
+    @_reply
+    def cut_preview_progress(self) -> float:
+        return self._opened().preview_progress
+
+    @_reply
+    def cut_save(self, parts: list[list[float]], separate: bool) -> int:
+        session = self._opened()
+        checked = cuts.check_parts(parts, session.duration)
+        job = self._engine.add_cut(session.file, checked, bool(separate), session.has_video)
+        return len(job.tasks)
+
+    @_reply
+    def cut_close(self) -> None:
+        self._close()
 
     # Settings and system ------------------------------------------------
 
