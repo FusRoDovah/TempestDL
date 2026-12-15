@@ -1,0 +1,12 @@
+{
+  "name": "tempestdl-ui",
+  "private": true,
+  "description": "Builds tempestdl/ui/css/app.css. Only needed after changing classes in the UI.",
+  "scripts": {
+    "build": "tailwindcss -i input.css -o ../../tempestdl/ui/css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "tailwindcss": "^3.4.17"
+  }
+}

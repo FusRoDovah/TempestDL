@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+[hidden] { display: none !important; }
+
+/* Status-reactive anime slime theme variables */
+#app-shell {
+  --slime-color: #00E5FF;
+  --slime-secondary: #C084FC;
+  --slime-speed: 3.2s;
+  --ring-speed: 22s;
+}
+#app-shell[data-status="downloading"] {
+  --slime-color: #00E5FF;
+  --slime-secondary: #C084FC;
+  --slime-speed: 2.4s;
+  --ring-speed: 16s;
+}
+#app-shell[data-status="idle"] {
+  --slime-color: #818CF8;
+  --slime-secondary: #98D0DA;
+  --slime-speed: 5.5s;
+  --ring-speed: 45s;
+}
+#app-shell[data-status="paused"] {
+  --slime-color: #FEC931;
+  --slime-secondary: #849396;
+  --slime-speed: 6s;
+  --ring-speed: 60s;
+}
+#app-shell[data-status="complete"] {
+  --slime-color: #34D399;
+  --slime-secondary: #00E5FF;
+  --slime-speed: 4s;
+  --ring-speed: 28s;
+}
+
+@keyframes slimeFloat {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-10px) scale(1.03, 0.97); }
+}
+@keyframes magicRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes magicRotateReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes magiculeRise {
+  0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.35; }
+  50% { transform: translateY(-18px) scale(1.15); opacity: 0.85; }
+}
+
+.slime-ornament-body {
+  animation: slimeFloat var(--slime-speed) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 400ms ease, stroke 400ms ease;
+}
+.magic-ring-outer {
+  animation: magicRotate var(--ring-speed) linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: stroke 400ms ease;
+}
+.magic-ring-inner {
+  animation: magicRotateReverse var(--ring-speed) linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: stroke 400ms ease;
+}
+.magicule-orb {
+  animation: magiculeRise var(--slime-speed) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 400ms ease;
+}
+.status-accent-text {
+  color: var(--slime-color);
+  transition: color 300ms ease;
+}
+.status-accent-bg {
+  background-color: var(--slime-color);
+  transition: background-color 300ms ease;
+}
+.status-accent-border {
+  border-color: var(--slime-color);
+  transition: border-color 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slime-ornament-body,
+  .magic-ring-outer,
+  .magic-ring-inner,
+  .magicule-orb {
+    animation: none !important;
+  }
+}
+
+/* Sleek dark neon scrollbar for Download Queue */
+.tempest-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.tempest-scroll::-webkit-scrollbar-track {
+  background: #080F11;
+  border-radius: 9999px;
+}
+.tempest-scroll::-webkit-scrollbar-thumb {
+  background: #3B494C;
+  border-radius: 9999px;
+  border: 2px solid #080F11;
+}
+.tempest-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--slime-color, #849396);
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Switches: the state lives in aria-checked only */
+.toggle-btn { background-color: #2E3638; }
+.toggle-btn[aria-checked="true"] { background-color: #00E5FF; }
+.toggle-btn[aria-checked="true"] .toggle-thumb { transform: translateX(1.25rem); }
+.toggle-btn.w-9[aria-checked="true"] .toggle-thumb { transform: translateX(1rem); }
+.toggle-btn:focus-visible { outline: 2px solid #00E5FF; outline-offset: 2px; }
+
+.spin { animation: magicRotate 1.6s linear infinite; }
+html { color-scheme: dark; }
+button:disabled { opacity: 0.45; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

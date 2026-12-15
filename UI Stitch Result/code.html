@@ -1,0 +1,1424 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempestDL — Dark Neon Anime Media &amp; Music Downloader</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-downloading': '#00E5FF',
+        'status-idle': '#818CF8',
+        'status-paused': '#FEC931',
+        'status-complete': '#34D399',
+        'status-error': '#FF5449',
+        'neon-violet': '#C084FC',
+        'light-primary': '#006875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00E5FF',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#2D6670',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3ECF7',
+        'light-on-secondary-container': '#00363D',
+        'light-tertiary': '#765A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEC931',
+        'light-on-tertiary-container': '#3E2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3FBFC',
+        'light-on-background': '#151D1E',
+        'light-surface': '#F3FBFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF5F7',
+        'light-surface-container': '#E8EFF1',
+        'light-surface-container-high': '#E2E9EB',
+        'light-surface-container-highest': '#DCE4E5',
+        'light-on-surface': '#151D1E',
+        'light-on-surface-variant': '#3B494C',
+        'light-outline': '#6B7A7D',
+        'light-outline-variant': '#BAC9CC',
+        'dark-primary': '#C3F5FF',
+        'dark-on-primary': '#00363D',
+        'dark-primary-container': '#00E5FF',
+        'dark-on-primary-container': '#00363D',
+        'dark-secondary': '#98D0DA',
+        'dark-on-secondary': '#00363D',
+        'dark-secondary-container': '#11505A',
+        'dark-on-secondary-container': '#D2F7FF',
+        'dark-tertiary': '#FFEAC0',
+        'dark-on-tertiary': '#3E2E00',
+        'dark-tertiary-container': '#FEC931',
+        'dark-on-tertiary-container': '#3E2E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#080F11',
+        'dark-on-background': '#DCE4E5',
+        'dark-surface': '#0D1516',
+        'dark-surface-container-lowest': '#080F11',
+        'dark-surface-container-low': '#151D1E',
+        'dark-surface-container': '#192122',
+        'dark-surface-container-high': '#242B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DCE4E5',
+        'dark-on-surface-variant': '#BAC9CC',
+        'dark-outline': '#849396',
+        'dark-outline-variant': '#3B494C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'slime-ambient': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'slime-ambient': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'slime-ambient': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Status-reactive anime slime theme variables */
+    #app-shell {
+      --slime-color: #00E5FF;
+      --slime-secondary: #C084FC;
+      --slime-speed: 3.2s;
+      --ring-speed: 22s;
+    }
+    #app-shell[data-status="downloading"] {
+      --slime-color: #00E5FF;
+      --slime-secondary: #C084FC;
+      --slime-speed: 2.4s;
+      --ring-speed: 16s;
+    }
+    #app-shell[data-status="idle"] {
+      --slime-color: #818CF8;
+      --slime-secondary: #98D0DA;
+      --slime-speed: 5.5s;
+      --ring-speed: 45s;
+    }
+    #app-shell[data-status="paused"] {
+      --slime-color: #FEC931;
+      --slime-secondary: #849396;
+      --slime-speed: 6s;
+      --ring-speed: 60s;
+    }
+    #app-shell[data-status="complete"] {
+      --slime-color: #34D399;
+      --slime-secondary: #00E5FF;
+      --slime-speed: 4s;
+      --ring-speed: 28s;
+    }
+
+    @keyframes slimeFloat {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50% { transform: translateY(-10px) scale(1.03, 0.97); }
+    }
+    @keyframes magicRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes magicRotateReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes magiculeRise {
+      0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.35; }
+      50% { transform: translateY(-18px) scale(1.15); opacity: 0.85; }
+    }
+
+    .slime-ornament-body {
+      animation: slimeFloat var(--slime-speed) ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: fill 400ms ease, stroke 400ms ease;
+    }
+    .magic-ring-outer {
+      animation: magicRotate var(--ring-speed) linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: stroke 400ms ease;
+    }
+    .magic-ring-inner {
+      animation: magicRotateReverse var(--ring-speed) linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: stroke 400ms ease;
+    }
+    .magicule-orb {
+      animation: magiculeRise var(--slime-speed) ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: fill 400ms ease;
+    }
+    .status-accent-text {
+      color: var(--slime-color);
+      transition: color 300ms ease;
+    }
+    .status-accent-bg {
+      background-color: var(--slime-color);
+      transition: background-color 300ms ease;
+    }
+    .status-accent-border {
+      border-color: var(--slime-color);
+      transition: border-color 300ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slime-ornament-body,
+      .magic-ring-outer,
+      .magic-ring-inner,
+      .magicule-orb {
+        animation: none !important;
+      }
+    }
+
+    /* Sleek dark neon scrollbar for Download Queue */
+    .tempest-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .tempest-scroll::-webkit-scrollbar-track {
+      background: #080F11;
+      border-radius: 9999px;
+    }
+    .tempest-scroll::-webkit-scrollbar-thumb {
+      background: #3B494C;
+      border-radius: 9999px;
+      border: 2px solid #080F11;
+    }
+    .tempest-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--slime-color);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div id="app-shell" data-status="downloading" class="relative min-h-[1024px] overflow-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Animated Reincarnated as a Slime (Tempest Magicule & Rimuru Silhouette) Background Ornaments -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-25">
+      <!-- Top-Right Great Sage Magic Circle + Rimuru Slime Ornament -->
+      <svg viewBox="0 0 520 520" class="absolute -top-24 -right-24 w-[520px] h-[520px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="magic-ring-outer" stroke="var(--slime-color)" stroke-width="1.2" stroke-opacity="0.55">
+          <circle cx="260" cy="260" r="220" stroke-dasharray="10 8"></circle>
+          <circle cx="260" cy="260" r="196" stroke-opacity="0.35"></circle>
+          <polygon points="260,52 440,364 80,364" stroke-opacity="0.3"></polygon>
+          <polygon points="260,468 440,156 80,156" stroke-opacity="0.3"></polygon>
+        </g>
+        <g class="magic-ring-inner" stroke="var(--slime-secondary)" stroke-width="1.2" stroke-opacity="0.5">
+          <circle cx="260" cy="260" r="142" stroke-dasharray="4 10"></circle>
+          <rect x="160" y="160" width="200" height="200" rx="16" stroke-opacity="0.25"></rect>
+        </g>
+        <!-- Floating Magicule Orbs -->
+        <circle class="magicule-orb" cx="120" cy="140" r="5" fill="var(--slime-color)"></circle>
+        <circle class="magicule-orb" style="animation-delay: 0.8s" cx="390" cy="120" r="4" fill="var(--slime-secondary)"></circle>
+        <circle class="magicule-orb" style="animation-delay: 1.5s" cx="410" cy="360" r="6" fill="var(--slime-color)"></circle>
+      </svg>
+
+      <!-- Bottom-Left Animated Rimuru Slime Emblem -->
+      <svg viewBox="0 0 360 280" class="absolute -bottom-10 -left-10 w-[340px] h-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="slime-ornament-body">
+          <!-- Outer luminous aura -->
+          <path d="M52 195C42 135 96 68 180 68C264 68 318 135 308 195C298 242 246 254 180 254C114 254 62 242 52 195Z" fill="var(--slime-color)" fill-opacity="0.12" stroke="var(--slime-color)" stroke-width="2" stroke-opacity="0.6"></path>
+          <!-- Inner slime dome -->
+          <path d="M74 192C66 144 110 92 180 92C250 92 294 144 286 192C278 228 234 238 180 238C126 238 82 228 74 192Z" fill="var(--slime-color)" fill-opacity="0.2"></path>
+          <!-- Rimuru anime eye curves -->
+          <path d="M132 162C140 154 152 154 160 162" stroke="var(--slime-color)" stroke-width="3.5" stroke-linecap="round"></path>
+          <path d="M200 162C208 154 220 154 228 162" stroke="var(--slime-color)" stroke-width="3.5" stroke-linecap="round"></path>
+          <!-- Specular slime highlight -->
+          <ellipse cx="136" cy="120" rx="22" ry="9" transform="rotate(-18 136 120)" fill="var(--slime-color)" fill-opacity="0.35"></ellipse>
+        </g>
+        <circle class="magicule-orb" style="animation-delay: 0.4s" cx="76" cy="88" r="5" fill="var(--slime-color)"></circle>
+        <circle class="magicule-orb" style="animation-delay: 1.2s" cx="288" cy="74" r="4" fill="var(--slime-secondary)"></circle>
+      </svg>
+    </div>
+
+    <!-- Top Navigation / Tactical HUD Header -->
+    <header class="relative z-10 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark & Slime Core -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border status-accent-border flex items-center justify-center">
+            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 21C3 14 9 7 16 7C23 7 29 14 28 21C27 26 22 27 16 27C10 27 5 26 4 21Z" fill="var(--slime-color)" fill-opacity="0.28" stroke="var(--slime-color)" stroke-width="1.8"></path>
+              <path d="M11 17C12 16 13.5 16 14.5 17" stroke="var(--slime-color)" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M17.5 17C18.5 16 20 16 21 17" stroke="var(--slime-color)" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">TempestDL</h1>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-label-sm status-accent-text font-mono">
+                GREAT SAGE v2.4
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Music Playlist, Track &amp; YouTube Split-Stream Engine
+            </p>
+          </div>
+        </div>
+
+        <!-- Status-Reactive Mode Switcher + Notification Trigger -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="group" aria-label="Engine status preview">
+            <span data-design-text-token="label-sm" class="px-gutter-sm text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Status:</span>
+            <button type="button" data-status-btn="downloading" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium bg-status-downloading text-dark-on-primary transition-colors duration-state-change">
+              Downloading
+            </button>
+            <button type="button" data-status-btn="idle" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              Idle
+            </button>
+            <button type="button" data-status-btn="paused" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              Paused
+            </button>
+            <button type="button" data-status-btn="complete" class="status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              Complete
+            </button>
+          </div>
+
+          <button type="button" id="trigger-toast-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading">
+            <span class="material-symbols-outlined text-headline-md status-accent-text" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Test Alert</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left 8 Columns: URL Intake + Unified Downloading Box (spaced with gap-gutter-xl) -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+        <!-- URL Intake Card -->
+        <section aria-labelledby="intake-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined status-accent-text" aria-hidden="true">bolt</span>
+              <h2 id="intake-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                URL Intake &amp; Stream Mode
+              </h2>
+            </div>
+
+            <!-- Source Mode Tabs with Icons -->
+            <div class="flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant" role="tablist" aria-label="Download source type">
+              <button type="button" role="tab" aria-selected="true" data-mode-tab="music" class="mode-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-label-sm font-medium bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border status-accent-border">
+                <span class="material-symbols-outlined text-body-md status-accent-text" aria-hidden="true">queue_music</span>
+                <span>Music / Playlist</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-mode-tab="youtube" class="mode-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-label-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-md text-neon-violet" aria-hidden="true">smart_display</span>
+                <span class="material-symbols-outlined text-body-md text-neon-violet" aria-hidden="true">audiotrack</span>
+                <span>YouTube + Audio</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- URL Input + Queue & Queue Next Actions -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface dark:text-dark-on-surface">Track, Playlist, or YouTube URL</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">link</span>
+                <input id="url-input" type="url" value="https://youtube.com/playlist?list=PLTempest-Tensura-OST-2026" placeholder="Paste track, album, playlist, or YouTube URL..." inputmode="url" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md focus:border-status-downloading focus:ring-1 focus:ring-status-downloading focus:outline-none">
+              </div>
+            </label>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button id="queue-next-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-downloading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">vertical_align_top</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Queue Next</span>
+              </button>
+
+              <button id="queue-url-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label font-medium transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-downloading">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Queue</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Format, Clickable Grayish Path Box | Audio Split : Path & Visible Audio Split Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- Clickable Grayish Path Box -->
+              <button type="button" id="clickable-path-box" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-status-downloading transition-colors duration-state-change cursor-pointer" title="Click to focus target folder">
+                <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">folder</span>
+                <span data-design-text-token="mono-sm" id="path-preview" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                  ~/Music/TempestDL/&lt;Playlist&gt;/
+                </span>
+              </button>
+
+              <!-- Vertical Divider Line | -->
+              <span aria-hidden="true" class="w-px h-5 bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+
+              <!-- Audio Icon + Split : Path -->
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md text-neon-violet" aria-hidden="true">audiotrack</span>
+                <span data-design-text-token="mono-sm" id="split-preview" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Split : <span class="text-light-on-surface dark:text-dark-on-surface">~/Videos/TempestDL/Audio</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Visible Audio Split Toggle + Quality Badge -->
+            <div class="flex items-center gap-gutter-md">
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Audio Split</span>
+                <button id="intake-split-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle Audio Split" class="toggle-btn sync-split-toggle relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border border-transparent bg-status-downloading transition-colors duration-state-change">
+                  <span class="toggle-thumb pointer-events-none inline-block h-4 w-4 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+                </button>
+              </label>
+
+              <span data-design-text-token="mono-sm" id="quality-badge" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm status-accent-text">
+                FLAC 24-bit · 1080p60 MP4
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Unified Downloading Box (All Downloading-Related Elements) -->
+        <section aria-labelledby="batch-heading" class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg">
+          <!-- Top Bar: 3 Progress Bars (Current Total + Active #1 + Active #2) & Telemetry -->
+          <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 id="batch-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                  Active Downloads &amp; Batch Telemetry
+                </h2>
+                <p data-design-text-token="body-sm" id="batch-subtitle" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  5 items in queue · 2 active streams (limit 4) · Rate cap 15.0 MB/s
+                </p>
+              </div>
+
+              <button id="pause-all-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-paused">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pause_circle</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Pause All</span>
+              </button>
+            </div>
+
+            <!-- 3 Top Progress Bars -->
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Bar 1 (Main): Current Total -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span data-design-text-token="label-lg" id="total-status-label" class="text-label-lg font-medium status-accent-text">
+                    1. Current Total — Magicule Stream Active
+                  </span>
+                  <div class="flex items-center gap-gutter-md font-mono text-mono-md tabular-nums">
+                    <span data-design-text-token="mono-md" id="total-speed" class="text-light-on-surface dark:text-dark-on-surface">12.4 MB/s</span>
+                    <span data-design-text-token="mono-md" id="total-eta" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">ETA 01:42</span>
+                    <span data-design-text-token="mono-md" id="total-percent" class="status-accent-text">68.5%</span>
+                  </div>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden p-0.5">
+                  <div id="total-progress-fill" class="h-full rounded-full status-accent-bg transition-all duration-300" style="width: 68.5%;"></div>
+                </div>
+              </div>
+
+              <!-- Bar 2 & Bar 3: Active Stream #1 & Active Stream #2 (White bars) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2. Active: Tempest Resonance OST</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">7.8 MB/s · 78%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full bg-light-on-surface dark:bg-dark-on-surface" style="width: 78%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3. Active: Octagram Awakening [YT]</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">4.6 MB/s · 54%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full bg-light-on-surface dark:bg-dark-on-surface" style="width: 54%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Compact Telemetry Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Active Slots</span>
+                <span data-design-text-token="mono-md" id="metric-slots" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">2 / 4</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Transferred</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">412 / 601 MB</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Rate Limit</span>
+                <span data-design-text-token="mono-md" id="metric-rate" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">15.0 MB/s</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Playlists Foldering</span>
+                <span data-design-text-token="mono-md" id="metric-folder" class="font-mono text-mono-md text-status-complete">Own Folder</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Queue Header (Clear Finished moved here) -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <h3 id="queue-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                Download Queue
+              </h3>
+              <span data-design-text-token="mono-sm" id="queue-count-label" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                5 items
+              </span>
+            </div>
+
+            <button id="clear-done-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label transition-colors duration-state-change hover:border-status-complete">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cleaning_services</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Clear Finished</span>
+            </button>
+          </div>
+
+          <!-- Scrollable Download Queue List with Dividing-Line Sections (Running, Paused, Failed, Finished) -->
+          <div id="queue-list" class="max-h-[600px] overflow-y-auto tempest-scroll pr-gutter-sm flex flex-col gap-gutter-md">
+
+            <!-- SECTION: RUNNING -->
+            <div class="queue-section flex flex-col gap-gutter-sm" data-section="running">
+              <button type="button" class="section-fold-btn w-full flex flex-col items-start group cursor-pointer" aria-expanded="true">
+                <div class="w-full flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-mono uppercase tracking-wider text-status-downloading">Running (2)</span>
+                  <span class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                </div>
+                <span class="material-symbols-outlined text-body-md text-status-downloading transition-transform duration-state-change fold-arrow" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div class="section-items flex flex-col gap-gutter-md">
+                <!-- Item 1: Playlist Running (Blue dot with running circle + Streams foldout + Red Cancel) -->
+                <article class="queue-item p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm" data-item-status="running" data-item-title="Tempest Resonance — Rimuru OST Playlist (14 Tracks)">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <div class="flex items-start gap-gutter-md flex-1 min-w-0">
+                      <div class="w-10 h-10 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-status-downloading" aria-hidden="true">queue_music</span>
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs min-w-0">
+                        <div class="flex flex-wrap items-center gap-gutter-sm">
+                          <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                            Tempest Resonance — Rimuru OST Playlist (14 Tracks)
+                          </h4>
+                          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-sm text-status-downloading font-mono">
+                            FLAC 24-bit
+                          </span>
+                        </div>
+                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                          Folder: ~/Music/TempestDL/Tempest_Resonance_OST/
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-sm shrink-0 ml-auto">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">7.8 MB/s · 00:48</span>
+                      <button type="button" class="stream-fold-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-status-downloading" aria-expanded="false">
+                        <span>Streams (3)</span>
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+                      </button>
+                      <button type="button" aria-label="Pause item" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-status-paused">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pause</span>
+                      </button>
+                      <button type="button" aria-label="Cancel download" class="cancel-item-btn inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-error text-status-error hover:bg-status-error/10">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Status-colored Progress Bar + Positioned Blue Running Dot -->
+                  <div class="flex items-center gap-gutter-md py-1">
+                    <div class="relative flex-1 h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                      <div class="h-full rounded-full bg-status-downloading" style="width: 78%;"></div>
+                      <span title="Running" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-status-downloading text-dark-on-primary flex items-center justify-center shadow" style="left: 78%;">
+                        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+                      </span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums w-12 text-right">78%</span>
+                  </div>
+
+                  <!-- Individual Streams Foldout (collapsed by default) -->
+                  <div class="streams-panel hidden pl-gutter-lg pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs" hidden>
+                    <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span>01. Megiddo_Awakening.flac</span>
+                      <span class="text-status-complete tabular-nums">100% · Done</span>
+                    </div>
+                    <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span>02. Tempest_Overture.flac</span>
+                      <span class="text-status-downloading tabular-nums">64% · 4.2 MB/s</span>
+                    </div>
+                    <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span>03. Veldora_Roar.flac</span>
+                      <span class="text-status-downloading tabular-nums">41% · 3.6 MB/s</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Item 2: YouTube Video + Split Audio Running (Blue dot + Multi-stream foldout open) -->
+                <article class="queue-item p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm" data-item-status="running" data-item-title="Octagram Awakening — Live Concert Mix [YouTube]">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <div class="flex items-start gap-gutter-md flex-1 min-w-0">
+                      <div class="w-10 h-10 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-neon-violet" aria-hidden="true">smart_display</span>
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs min-w-0">
+                        <div class="flex flex-wrap items-center gap-gutter-sm">
+                          <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                            Octagram Awakening — Live Concert Mix [YouTube]
+                          </h4>
+                          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-sm text-neon-violet font-mono">
+                            1080p60 MP4 + Split /Audio
+                          </span>
+                        </div>
+                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                          Video + Split: ~/Videos/TempestDL/ &amp; /Audio/
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-sm shrink-0 ml-auto">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">4.6 MB/s · 01:12</span>
+                      <button type="button" class="stream-fold-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-downloading text-label-sm text-light-on-surface dark:text-dark-on-surface" aria-expanded="true">
+                        <span>Streams (2)</span>
+                        <span class="material-symbols-outlined text-body-md rotate-180" aria-hidden="true">expand_more</span>
+                      </button>
+                      <button type="button" aria-label="Pause item" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-status-paused">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pause</span>
+                      </button>
+                      <button type="button" aria-label="Cancel download" class="cancel-item-btn inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-error text-status-error hover:bg-status-error/10">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Status-colored Progress Bar + Positioned Blue Running Dot -->
+                  <div class="flex items-center gap-gutter-md py-1">
+                    <div class="relative flex-1 h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                      <div class="h-full rounded-full bg-status-downloading" style="width: 54%;"></div>
+                      <span title="Running" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-status-downloading text-dark-on-primary flex items-center justify-center shadow" style="left: 54%;">
+                        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+                      </span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums w-12 text-right">54%</span>
+                  </div>
+
+                  <!-- Individual Streams Foldout (Expanded) -->
+                  <div class="streams-panel pl-gutter-lg pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span>Stream 1 · Video (1080p60.mp4)</span>
+                      <span class="text-status-downloading tabular-nums">62% · 3.4 MB/s</span>
+                    </div>
+                    <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                      <span>Stream 2 · Split Audio (/Audio/Octagram.mp3)</span>
+                      <span class="text-neon-violet tabular-nums">46% · 1.2 MB/s</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- SECTION: PAUSED (Grayed out box & text + Gray dot with pause icon) -->
+            <div class="queue-section flex flex-col gap-gutter-sm" data-section="paused">
+              <button type="button" class="section-fold-btn w-full flex flex-col items-start group cursor-pointer" aria-expanded="true">
+                <div class="w-full flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-mono uppercase tracking-wider text-dark-outline">Paused (1)</span>
+                  <span class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                </div>
+                <span class="material-symbols-outlined text-body-md text-dark-outline transition-transform duration-state-change fold-arrow" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div class="section-items flex flex-col gap-gutter-md">
+                <article class="queue-item p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-sm" data-item-status="paused" data-item-title="Nameless Story — Opening Theme (Single Track)">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <div class="flex items-start gap-gutter-md flex-1 min-w-0">
+                      <div class="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-dark-outline" aria-hidden="true">music_note</span>
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs min-w-0">
+                        <div class="flex flex-wrap items-center gap-gutter-sm">
+                          <h4 data-design-text-token="title-md" class="font-title text-title-md text-dark-outline">
+                            Nameless Story — Opening Theme (Single Track)
+                          </h4>
+                          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-label-sm text-dark-outline font-mono">
+                            Paused · MP3 320k
+                          </span>
+                        </div>
+                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-outline">
+                          File: ~/Music/TempestDL/Nameless_Story.mp3
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-sm shrink-0 ml-auto">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-outline tabular-nums">12.4 / 36.0 MB</span>
+                      <button type="button" aria-label="Resume item" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-status-downloading">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" aria-label="Cancel download" class="cancel-item-btn inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-error text-status-error hover:bg-status-error/10">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Status-colored Progress Bar + Positioned Gray Pause Dot -->
+                  <div class="flex items-center gap-gutter-md py-1">
+                    <div class="relative flex-1 h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container">
+                      <div class="h-full rounded-full bg-dark-outline" style="width: 34%;"></div>
+                      <span title="Paused" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-dark-outline text-dark-surface-container-lowest flex items-center justify-center shadow" style="left: 34%;">
+                        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">pause</span>
+                      </span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-outline tabular-nums w-12 text-right">34%</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- SECTION: FAILED (Red text on failing + Red dot with ! / network disconnect symbol) -->
+            <div class="queue-section flex flex-col gap-gutter-sm" data-section="failed">
+              <button type="button" class="section-fold-btn w-full flex flex-col items-start group cursor-pointer" aria-expanded="true">
+                <div class="w-full flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-mono uppercase tracking-wider text-status-error">Failed (1)</span>
+                  <span class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                </div>
+                <span class="material-symbols-outlined text-body-md text-status-error transition-transform duration-state-change fold-arrow" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div class="section-items flex flex-col gap-gutter-md">
+                <article class="queue-item p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-status-error/60 flex flex-col gap-gutter-sm" data-item-status="failed" data-item-title="Walpurgis Night — Full Broadcast [YouTube]">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <div class="flex items-start gap-gutter-md flex-1 min-w-0">
+                      <div class="w-10 h-10 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-error/60 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-status-error" aria-hidden="true">wifi_off</span>
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs min-w-0">
+                        <div class="flex flex-wrap items-center gap-gutter-sm">
+                          <h4 data-design-text-token="title-md" class="font-title text-title-md text-status-error">
+                            Walpurgis Night — Full Broadcast [YouTube]
+                          </h4>
+                          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-sm text-status-error font-mono">
+                            Network Disconnected
+                          </span>
+                        </div>
+                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-error">
+                          Error: Connection reset at 42% · ~/Videos/TempestDL/
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-sm shrink-0 ml-auto">
+                      <button type="button" aria-label="Retry download" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-status-downloading">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">refresh</span>
+                      </button>
+                      <button type="button" aria-label="Cancel download" class="cancel-item-btn inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-error text-status-error hover:bg-status-error/10">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Status-colored Progress Bar + Positioned Red Network Disconnect Dot -->
+                  <div class="flex items-center gap-gutter-md py-1">
+                    <div class="relative flex-1 h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                      <div class="h-full rounded-full bg-status-error" style="width: 42%;"></div>
+                      <span title="Network Disconnected" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-status-error text-dark-on-error flex items-center justify-center shadow" style="left: 42%;">
+                        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">priority_high</span>
+                      </span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-error tabular-nums w-12 text-right">42%</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- SECTION: FINISHED (Green dot with checkmark + Trashbin button on right) -->
+            <div class="queue-section flex flex-col gap-gutter-sm" data-section="finished">
+              <button type="button" class="section-fold-btn w-full flex flex-col items-start group cursor-pointer" aria-expanded="true">
+                <div class="w-full flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-mono uppercase tracking-wider text-status-complete">Finished (1)</span>
+                  <span class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                </div>
+                <span class="material-symbols-outlined text-body-md text-status-complete transition-transform duration-state-change fold-arrow" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div class="section-items flex flex-col gap-gutter-md">
+                <article class="queue-item finished-item p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm" data-item-status="complete" data-item-title="Jura Tempest Lo-Fi Beats (18 Tracks)">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <div class="flex items-start gap-gutter-md flex-1 min-w-0">
+                      <div class="w-10 h-10 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-status-complete" aria-hidden="true">check_circle</span>
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs min-w-0">
+                        <div class="flex flex-wrap items-center gap-gutter-sm">
+                          <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                            Jura Tempest Lo-Fi Beats (18 Tracks)
+                          </h4>
+                          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-sm text-status-complete font-mono">
+                            Complete · FLAC
+                          </span>
+                        </div>
+                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                          Folder: ~/Music/TempestDL/Jura_Tempest_LoFi/
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-sm shrink-0 ml-auto">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-complete tabular-nums">198.4 MB</span>
+                      <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open target folder" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-status-complete hover:text-status-complete">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_open</span>
+                      </button>
+                      <button type="button" aria-label="Remove finished download" class="cancel-item-btn inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-error text-status-error hover:bg-status-error/10">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Green Progress Bar + Positioned Green Checkmark Dot -->
+                  <div class="flex items-center gap-gutter-md py-1">
+                    <div class="relative flex-1 h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                      <div class="h-full rounded-full bg-status-complete" style="width: 100%;"></div>
+                      <span title="Finished" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-status-complete text-dark-on-primary flex items-center justify-center shadow" style="left: 100%;">
+                        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                      </span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-complete tabular-nums w-12 text-right">100%</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 4 Columns: Engine Settings -->
+      <aside aria-labelledby="settings-heading" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+        <!-- Storage, Separate Target Locations, Diskspace, Overwrite & Advanced Conversion -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined status-accent-text" aria-hidden="true">folder_managed</span>
+            <h2 id="settings-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              Storage &amp; Quality
+            </h2>
+          </div>
+
+          <!-- Music & Other Sources Target Location + Diskspace + Overwrite on right -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Music &amp; Playlist Location</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-complete tabular-nums">418.2 GB free</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input id="target-location-input" type="text" value="~/Music/TempestDL" aria-label="Music and Playlist target location" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus:ring-1 focus:ring-status-downloading focus:outline-none">
+              <label class="inline-flex items-center gap-gutter-xs shrink-0 cursor-pointer">
+                <input id="music-overwrite-cb" type="checkbox" class="rounded bg-dark-surface-container-lowest border-dark-outline-variant text-status-downloading focus:ring-status-downloading">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Overwrite</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- YouTube Target Location + Diskspace + Overwrite on right -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">YouTube Target Location</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-complete tabular-nums">1.12 TB free</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input id="yt-location-input" type="text" value="~/Videos/TempestDL" aria-label="YouTube target location" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus:ring-1 focus:ring-status-downloading focus:outline-none">
+              <label class="inline-flex items-center gap-gutter-xs shrink-0 cursor-pointer">
+                <input id="yt-overwrite-cb" type="checkbox" checked class="rounded bg-dark-surface-container-lowest border-dark-outline-variant text-status-downloading focus:ring-status-downloading">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Overwrite</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Playlist -> Own Folder Toggle -->
+          <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md cursor-pointer pt-gutter-xs border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface dark:text-dark-on-surface">Playlist becomes own folder</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Groups playlist tracks into a dedicated subfolder automatically.</span>
+            </div>
+            <button id="playlist-folder-toggle" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent bg-status-downloading transition-colors duration-state-change">
+              <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+
+          <!-- Audio & Video Quality Settings -->
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Audio Quality</span>
+              <select id="audio-quality-select" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none">
+                <option value="FLAC 24-bit" selected>FLAC 24-bit</option>
+                <option value="MP3 320kbps">MP3 320kbps</option>
+                <option value="AAC 256kbps">AAC 256kbps</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">YouTube Video</span>
+              <select id="video-quality-select" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:border-status-downloading focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none">
+                <option value="2160p 4K">2160p 4K</option>
+                <option value="1080p60 MP4" selected>1080p60 MP4</option>
+                <option value="720p MP4">720p MP4</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Advanced Conversion & Compression Toggle (Adds extra elements when ON) -->
+          <div class="pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface dark:text-dark-on-surface">Advanced Conversion &amp; Compression</span>
+              <button id="advanced-conv-toggle" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent bg-status-downloading transition-colors duration-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <div id="advanced-conv-panel" class="grid grid-cols-2 gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Video Codec</span>
+                <select class="w-full px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none">
+                  <option selected>H.265 (HEVC)</option>
+                  <option>AV1</option>
+                  <option>H.264</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Compression</span>
+                <select class="w-full px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none">
+                  <option>Lossless</option>
+                  <option selected>Balanced (CRF 20)</option>
+                  <option>Compact (CRF 26)</option>
+                </select>
+              </label>
+              <label class="col-span-2 flex items-center justify-between gap-gutter-sm pt-gutter-xs cursor-pointer">
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Normalize Audio Loudness (-14 LUFS)</span>
+                <input type="checkbox" checked class="rounded bg-dark-surface-container-lowest border-dark-outline-variant text-status-downloading focus:ring-status-downloading">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- YouTube Split Audio & Stream Settings (One long Box with dividing lines) -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-neon-violet" aria-hidden="true">call_split</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              YouTube Stream &amp; Split
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Stream Mode</span>
+            <!-- One long Box with dividing Lines inbetween -->
+            <div class="grid grid-cols-3 rounded overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant divide-x divide-light-outline-variant dark:divide-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <button type="button" data-yt-stream="Video + Audio" class="yt-stream-btn px-gutter-sm py-gutter-sm text-label-sm font-medium bg-light-surface-container-high dark:bg-dark-surface-container-high text-neon-violet transition-colors duration-state-change">
+                Video + Audio
+              </button>
+              <button type="button" data-yt-stream="Video Only" class="yt-stream-btn px-gutter-sm py-gutter-sm text-label-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                Video Only
+              </button>
+              <button type="button" data-yt-stream="Audio Only" class="yt-stream-btn px-gutter-sm py-gutter-sm text-label-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                Audio Only
+              </button>
+            </div>
+          </div>
+
+          <!-- Save audio alongside video in split folder -->
+          <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md cursor-pointer pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface dark:text-dark-on-surface">Split audio into /Audio folder</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saves standalone audio alongside the video inside a dedicated split folder.</span>
+            </div>
+            <button id="split-audio-toggle" type="button" role="switch" aria-checked="true" class="toggle-btn sync-split-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent bg-status-downloading transition-colors duration-state-change">
+              <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+        </section>
+
+        <!-- Bandwidth (with Unit Dropdown), Simultaneous Limit & Notifications (Icon + Sound Dropdown) -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined status-accent-text" aria-hidden="true">tune</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              Limits &amp; Notifications
+            </h2>
+          </div>
+
+          <!-- Download Rate Limit + Unit Dropdown (MByte, MBit, KByte, KBit) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface dark:text-dark-on-surface">Download Rate Limit</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" id="rate-limit-value" class="font-mono text-mono-sm status-accent-text tabular-nums">15.0</span>
+                <select id="rate-unit-select" aria-label="Download rate unit" class="px-gutter-xs py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none">
+                  <option value="MB/s" selected>MB/s (MByte)</option>
+                  <option value="Mbps">Mbps (Mbit)</option>
+                  <option value="KB/s">KB/s (KByte)</option>
+                  <option value="Kbps">Kbps (Kbit)</option>
+                </select>
+              </div>
+            </div>
+            <input id="rate-limit-slider" type="range" min="1" max="100" value="15" class="w-full accent-status-downloading cursor-pointer">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono">
+              <span data-design-text-token="mono-sm" id="rate-min-label" class="text-mono-sm">1 MB/s</span>
+              <span data-design-text-token="mono-sm" id="rate-max-label" class="text-mono-sm">100 MB/s</span>
+            </div>
+          </div>
+
+          <!-- Simultaneous Limit -->
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <div>
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface dark:text-dark-on-surface block">Simultaneous Downloads</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max parallel streams</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="sim-dec" aria-label="Decrease simultaneous downloads" class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md hover:border-status-downloading">-</button>
+              <span data-design-text-token="mono-md" id="sim-limit-value" class="font-mono text-mono-md w-6 text-center tabular-nums">4</span>
+              <button type="button" id="sim-inc" aria-label="Increase simultaneous downloads" class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md hover:border-status-downloading">+</button>
+            </div>
+          </div>
+
+          <!-- Completion Notification with Icon & Sound Dropdown -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md status-accent-text" aria-hidden="true">notifications</span>
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-surface dark:text-dark-on-surface">Completion Notifications</span>
+              </span>
+              <button id="notif-toggle" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent bg-status-downloading transition-colors duration-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
+                <span data-design-text-token="body-sm" class="text-body-sm">Sound</span>
+              </span>
+              <select id="notif-sound-select" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none">
+                <option value="Rimuru Chime" selected>Rimuru Chime</option>
+                <option value="Great Sage Ping">Great Sage Ping</option>
+                <option value="Magicule Pulse">Magicule Pulse</option>
+                <option value="Silent">Silent</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+
+    <!-- Red Cancel Download Confirmation Popup Modal -->
+    <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden class="fixed inset-0 z-40 flex items-center justify-center p-gutter-md bg-dark-surface-container-lowest/80">
+      <div class="w-full max-w-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-status-error shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-status-error text-headline-lg" aria-hidden="true">warning</span>
+          <h3 id="cancel-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+            Cancel Download?
+          </h3>
+        </div>
+        <p id="cancel-modal-desc" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Are you sure you want to cancel and remove this download from the queue? Partial files will be discarded.
+        </p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-modal-keep" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg">Keep Downloading</span>
+          </button>
+          <button id="cancel-modal-confirm" type="button" class="px-gutter-md py-gutter-sm rounded bg-status-error text-dark-on-error font-label font-medium hover:opacity-90">
+            <span data-design-text-token="label-lg" class="text-label-lg">Cancel Download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Floating Notification Toast -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-30 max-w-md">
+      <!-- COMPONENT: toast-success -->
+      <div id="live-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-status-complete text-light-on-surface dark:text-dark-on-surface shadow-lg">
+        <span class="material-symbols-outlined text-status-complete" aria-hidden="true">check_circle</span>
+        <span id="toast-message" data-design-text-token="body-md" class="text-body-md">Playlist &#34;Jura Tempest Lo-Fi Beats&#34; saved (18 tracks)</span>
+        <button id="dismiss-toast-btn" type="button" aria-label="Dismiss feedback" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const shell = document.getElementById('app-shell');
+      const statusButtons = document.querySelectorAll('[data-status-btn]');
+      const totalStatusLabel = document.getElementById('total-status-label');
+      const totalSpeed = document.getElementById('total-speed');
+      const totalEta = document.getElementById('total-eta');
+      const totalPercent = document.getElementById('total-percent');
+      const totalProgressFill = document.getElementById('total-progress-fill');
+
+      const statusMeta = {
+        downloading: {
+          label: '1. Current Total — Magicule Stream Active',
+          speed: '12.4 MB/s',
+          eta: 'ETA 01:42',
+          pct: '68.5%',
+          pillClass: 'bg-status-downloading text-dark-on-primary'
+        },
+        idle: {
+          label: '1. Current Total — Engine Idle',
+          speed: '0.0 MB/s',
+          eta: 'ETA --:--',
+          pct: '0.0%',
+          pillClass: 'bg-status-idle text-dark-on-primary'
+        },
+        paused: {
+          label: '1. Current Total — Queue Paused',
+          speed: '0.0 MB/s',
+          eta: 'PAUSED',
+          pct: '68.5%',
+          pillClass: 'bg-status-paused text-dark-on-tertiary'
+        },
+        complete: {
+          label: '1. Current Total — All Tasks Complete',
+          speed: '0.0 MB/s',
+          eta: 'DONE',
+          pct: '100%',
+          pillClass: 'bg-status-complete text-dark-on-primary'
+        }
+      };
+
+      function setStatus(status) {
+        shell.setAttribute('data-status', status);
+        const meta = statusMeta[status];
+        totalStatusLabel.textContent = meta.label;
+        totalSpeed.textContent = meta.speed;
+        totalEta.textContent = meta.eta;
+        totalPercent.textContent = meta.pct;
+        totalProgressFill.style.width = meta.pct;
+
+        statusButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-status-btn') === status;
+          btn.className = 'status-pill px-gutter-sm py-gutter-xs rounded text-label-sm font-medium transition-colors duration-state-change ' +
+            (active ? meta.pillClass : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface');
+        });
+      }
+
+      statusButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setStatus(btn.getAttribute('data-status-btn')));
+      });
+
+      // Toggle switches (with synced Audio Split toggles & Advanced Conversion panel)
+      function setToggleState(btn, next) {
+        btn.setAttribute('aria-checked', String(next));
+        const thumb = btn.querySelector('.toggle-thumb');
+        const isSmall = btn.classList.contains('w-9');
+        if (next) {
+          btn.classList.remove('bg-dark-surface-container-highest');
+          btn.classList.add('bg-status-downloading');
+          thumb.classList.remove('translate-x-0');
+          thumb.classList.add(isSmall ? 'translate-x-4' : 'translate-x-5');
+        } else {
+          btn.classList.remove('bg-status-downloading');
+          btn.classList.add('bg-dark-surface-container-highest');
+          thumb.classList.remove(isSmall ? 'translate-x-4' : 'translate-x-5');
+          thumb.classList.add('translate-x-0');
+        }
+      }
+
+      const advPanel = document.getElementById('advanced-conv-panel');
+      document.querySelectorAll('.toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-checked') !== 'true';
+          if (btn.classList.contains('sync-split-toggle')) {
+            document.querySelectorAll('.sync-split-toggle').forEach((t) => setToggleState(t, next));
+          } else {
+            setToggleState(btn, next);
+          }
+          if (btn.id === 'advanced-conv-toggle') {
+            advPanel.hidden = !next;
+          }
+          updatePreviews();
+        });
+      });
+
+      // Stream Mode Unified Box buttons
+      document.querySelectorAll('.yt-stream-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.yt-stream-btn').forEach((b) => {
+            b.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-neon-violet');
+            b.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          btn.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-neon-violet');
+          btn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        });
+      });
+
+      // Rate limit slider & unit dropdown
+      const rateSlider = document.getElementById('rate-limit-slider');
+      const rateVal = document.getElementById('rate-limit-value');
+      const rateUnit = document.getElementById('rate-unit-select');
+      const rateMinLabel = document.getElementById('rate-min-label');
+      const rateMaxLabel = document.getElementById('rate-max-label');
+      const metricRate = document.getElementById('metric-rate');
+
+      function updateRateDisplay() {
+        const num = Number(rateSlider.value).toFixed(1);
+        const unit = rateUnit.value;
+        rateVal.textContent = num;
+        metricRate.textContent = num + ' ' + unit;
+        rateMinLabel.textContent = '1 ' + unit;
+        rateMaxLabel.textContent = '100 ' + unit;
+      }
+      rateSlider.addEventListener('input', updateRateDisplay);
+      rateUnit.addEventListener('change', updateRateDisplay);
+
+      // Simultaneous stepper
+      let simLimit = 4;
+      const simVal = document.getElementById('sim-limit-value');
+      const metricSlots = document.getElementById('metric-slots');
+      document.getElementById('sim-dec').addEventListener('click', () => {
+        if (simLimit > 1) {
+          simLimit -= 1;
+          simVal.textContent = String(simLimit);
+          metricSlots.textContent = '2 / ' + simLimit;
+        }
+      });
+      document.getElementById('sim-inc').addEventListener('click', () => {
+        if (simLimit < 8) {
+          simLimit += 1;
+          simVal.textContent = String(simLimit);
+          metricSlots.textContent = '2 / ' + simLimit;
+        }
+      });
+
+      // Quality & Separate Target Path previews
+      const targetInput = document.getElementById('target-location-input');
+      const ytInput = document.getElementById('yt-location-input');
+      const playlistToggle = document.getElementById('playlist-folder-toggle');
+      const splitToggle = document.getElementById('split-audio-toggle');
+      const audioSelect = document.getElementById('audio-quality-select');
+      const videoSelect = document.getElementById('video-quality-select');
+      const pathPreview = document.getElementById('path-preview');
+      const splitPreview = document.getElementById('split-preview');
+      const qualityBadge = document.getElementById('quality-badge');
+      const metricFolder = document.getElementById('metric-folder');
+
+      function updatePreviews() {
+        const ownFolder = playlistToggle.getAttribute('aria-checked') === 'true';
+        const splitAudio = splitToggle.getAttribute('aria-checked') === 'true';
+        const musicBase = targetInput.value.trim() || '~/Music/TempestDL';
+        const ytBase = ytInput.value.trim() || '~/Videos/TempestDL';
+        pathPreview.textContent = ownFolder ? musicBase + '/<Playlist>/' : musicBase + '/';
+        metricFolder.textContent = ownFolder ? 'Own Folder' : 'Flat Folder';
+        splitPreview.innerHTML = 'Split : <span class="text-light-on-surface dark:text-dark-on-surface">' + (splitAudio ? ytBase + '/Audio' : 'Disabled') + '</span>';
+        qualityBadge.textContent = audioSelect.value + ' · ' + videoSelect.value;
+      }
+
+      targetInput.addEventListener('input', updatePreviews);
+      ytInput.addEventListener('input', updatePreviews);
+      audioSelect.addEventListener('change', updatePreviews);
+      videoSelect.addEventListener('change', updatePreviews);
+
+      document.getElementById('clickable-path-box').addEventListener('click', () => {
+        targetInput.focus();
+      });
+
+      // Collapsible Queue Sections (Running, Paused, Failed, Finished)
+      document.querySelectorAll('.section-fold-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          const items = btn.parentElement.querySelector('.section-items');
+          const arrow = btn.querySelector('.fold-arrow');
+          items.hidden = expanded;
+          arrow.classList.toggle('rotate-180', expanded);
+        });
+      });
+
+      // Individual Streams Foldout
+      document.querySelectorAll('.stream-fold-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          const panel = btn.closest('.queue-item').querySelector('.streams-panel');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (expanded) {
+            panel.classList.add('hidden');
+            panel.hidden = true;
+            icon.classList.remove('rotate-180');
+          } else {
+            panel.classList.remove('hidden');
+            panel.hidden = false;
+            icon.classList.add('rotate-180');
+          }
+        });
+      });
+
+      // Red Cancel Download Confirmation Modal
+      const cancelModal = document.getElementById('cancel-modal');
+      const cancelModalDesc = document.getElementById('cancel-modal-desc');
+      let pendingCancelItem = null;
+
+      document.querySelectorAll('.cancel-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingCancelItem = btn.closest('.queue-item');
+          const title = pendingCancelItem.getAttribute('data-item-title') || 'this download';
+          cancelModalDesc.textContent = `Cancel "${title}" and discard partial stream data?`;
+          cancelModal.hidden = false;
+        });
+      });
+
+      document.getElementById('cancel-modal-keep').addEventListener('click', () => {
+        cancelModal.hidden = true;
+        pendingCancelItem = null;
+      });
+
+      document.getElementById('cancel-modal-confirm').addEventListener('click', () => {
+        if (pendingCancelItem) {
+          pendingCancelItem.remove();
+          pendingCancelItem = null;
+        }
+        cancelModal.hidden = true;
+        toastMsg.textContent = 'Download cancelled and removed from queue';
+        liveToast.hidden = false;
+      });
+
+      // Clear Finished button in Download Queue
+      document.getElementById('clear-done-btn').addEventListener('click', () => {
+        document.querySelectorAll('.finished-item').forEach((el) => el.remove());
+        toastMsg.textContent = 'Cleared finished downloads from queue';
+        liveToast.hidden = false;
+      });
+
+      // Toast notification
+      const liveToast = document.getElementById('live-toast');
+      const toastMsg = document.getElementById('toast-message');
+      document.getElementById('dismiss-toast-btn').addEventListener('click', () => {
+        liveToast.hidden = true;
+      });
+      document.getElementById('trigger-toast-btn').addEventListener('click', () => {
+        const sound = document.getElementById('notif-sound-select').value;
+        toastMsg.textContent = `Download complete ("Octagram Awakening") · Sound: ${sound}`;
+        liveToast.hidden = false;
+      });
+
+      // Queue & Queue Next buttons
+      function addQueueItem(toFront) {
+        const url = document.getElementById('url-input').value.trim() || 'https://music.tempest.dl/track/rimuru-theme';
+        const runningContainer = document.querySelector('[data-section="running"] .section-items');
+        const item = document.createElement('article');
+        item.className = 'queue-item p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-status-downloading flex flex-col gap-gutter-sm';
+        item.setAttribute('data-item-status', 'running');
+        item.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-status-downloading" aria-hidden="true">downloading</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${toFront ? '[Next] ' : ''}Queued: ${url.slice(0, 38)}</h4>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-sm text-status-downloading font-mono">${audioSelect.value}</span>
+                </div>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target: ${pathPreview.textContent}</p>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-downloading tabular-nums">Starting...</span>
+          </div>
+          <div class="flex items-center gap-gutter-md py-1">
+            <div class="relative flex-1 h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <div class="h-full rounded-full bg-status-downloading" style="width: 12%;"></div>
+              <span title="Running" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-status-downloading text-dark-on-primary flex items-center justify-center shadow" style="left: 12%;">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+              </span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums w-12 text-right">12%</span>
+          </div>`;
+        if (toFront) {
+          runningContainer.prepend(item);
+        } else {
+          runningContainer.append(item);
+        }
+        setStatus('downloading');
+        toastMsg.textContent = toFront ? 'Added URL as Queue Next priority' : 'Added URL to download queue';
+        liveToast.hidden = false;
+      }
+
+      document.getElementById('queue-url-btn').addEventListener('click', () => addQueueItem(false));
+      document.getElementById('queue-next-btn').addEventListener('click', () => addQueueItem(true));
+      document.getElementById('pause-all-btn').addEventListener('click', () => setStatus('paused'));
+    })();
+  </script>
+
+
+</body></html>

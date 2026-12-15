@@ -1,0 +1,9 @@
+# yt-dlp has to follow changes at YouTube. If downloads start to fail:
+#   .venv\Scripts\python -m pip install -U "yt-dlp[default]" spotdl
+beets==2.15.0
+mediafile
+pillow
+pywebview==6.2.1
+requests
+spotdl==4.6.0
+yt-dlp[default]>=2026.12.12

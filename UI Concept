@@ -1,0 +1,68 @@
+Design a UI, that is ment to have a URL and downloads music from that URL, playlists and individual
+
+Progress Dashboard/ Queue
+
+Target Location and playlists become an own folder,
+Quality Setting,
+
+also YT downloader with video and audio setting, eventually a setting to save the audio alongside the Video in a split folder
+
+Settings for Download rate limit and simutanious limit
+
+Nice Progress bar per element and total
+
+Notification
+
+Dark Neon anime Style with some ornaments of Reincarnated as a slime in the background animated to the download and action with Color adjust based on the status (Downloading, Idle...)
+---
+
+make the download bars just white exept the main one,
+
+add dots on the position its currently at with a Red Orange or Blue and gray,
+
+Gray with pause icon
+Red with a ! or network disconnect symbol, blue for running with a running circle and green for finished with a checkmark
+
+move all Downloading Related Elements into a Box, add a Spacing between that Box and the URL input Box above it,
+
+Inlcude a scrollbar,
+make the path in a grayisch box that is clickable, the audio split just as a "Audioicon" with "Split" : Path 
+a | line between the Path and the Audio Split part
+
+gray out paused downloads on its box and text. and red text on failing
+
+move the Steam Mode Options to one long Box with dividing Lines inbetween.
+
+add a dropdown for the download rate what type mbit mbyte kbyte kbit
+
+add a foundout that can display the individual Streams of a Download if theres multiple,
+
+Icon for the Completeion Notification and option for Sound (Dropdown)
+
+red Cancel Button for a Download with a Popup with red button 
+
+Move the Clear Finish down to the Actual list of Downloadqueue
+
+in the download queue make a section for finished, Failed, Pause and Running by just dividing lines with a tiny foldout arrow on the bottom of the label.
+
+add a queue next button along the Queue,  and just name the Queue downlaod button Queue,  add icons to the toggle for Music Playlist and Youtube + Audio
+
+and a visible toggle for the Audio Split 
+
+Separate Target Locations for Youtube and The other Sources
+
+make the Settings have Advanced Conversion Compression settings with a Toggle that adds elements
+
+The Top Bar make it 3 Bars:
+Current Total, download of active
+
+Display Diskspace Aswell of the Folders
+
+Add a overwrite for the Target Location with a "Overwrite" text on the right of it in orange
+---
+
+on finished elements keep the icon as it is, the circle and bar color can stay green, actually make the barcolor based on status
+---
+
+move the cancel button all the way to the right and make it a trashbin on finished downloads
+---
