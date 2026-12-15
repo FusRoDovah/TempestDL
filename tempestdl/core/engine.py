@@ -13,7 +13,7 @@ from yt_dlp.utils import DownloadCancelled
 
 from tempestdl.core import cuts, paths, planner
 from tempestdl.core.control import Cancelled, Control, RateLimiter
-from tempestdl.core.errors import DownloadFailure, describe
+from tempestdl.core.errors import BLOCKED, DownloadFailure, describe
 from tempestdl.core.models import Job, JobState, Task, TaskState
 from tempestdl.core.settings import Settings, SettingsStore
 from tempestdl.pipeline import folder_cover
@@ -26,6 +26,8 @@ log = logging.getLogger(__name__)
 
 ATTEMPTS = 3
 RESOLVERS = 4  # links read at the same time
+BLOCKED_NOTICE = ("YouTube is limiting your connection after many downloads. "
+                  "Wait a few hours, then resume.")
 FINISHERS = 2  # conversions and tag fixes running next to the downloads
 
 
@@ -33,11 +35,13 @@ class Engine:
     """All public methods are thread-safe."""
 
     def __init__(self, settings: SettingsStore, queue_file: Path, temp: Path,
-                 on_settled: Callable[[Job], None] = lambda job: None) -> None:
+                 on_settled: Callable[[Job], None] = lambda job: None,
+                 on_blocked: Callable[[], None] = lambda: None) -> None:
         self._settings = settings
         self._file = queue_file
         self._temp = temp
         self._on_settled = on_settled
+        self._on_blocked = on_blocked
         self._lock = threading.RLock()
         self._active: set[str] = set()     # tasks holding a download slot
         self._resolving: set[str] = set()  # jobs whose URL is being read
@@ -109,7 +113,7 @@ class Engine:
         with self._lock:
             job = self._job(job_id)
             if job and job.paused:
-                job.paused = False
+                job.paused, job.notice = False, ""
                 if not job.resolved:
                     self._resolve(job)
                 self._changed()
@@ -121,6 +125,7 @@ class Engine:
                 return
             self._join_batch(job)
             job.paused = job.announced = False
+            job.notice = ""
             if not job.resolved:
                 self._resolve(job)
             for task in job.tasks:
@@ -235,6 +240,8 @@ class Engine:
             if found:
                 planner.plan(job, found)
                 job.resolved = True
+            elif failure and failure.kind == BLOCKED:
+                self._hold()
             elif failure:
                 job.error, job.error_kind = str(failure), failure.kind
             self._announce(job)
@@ -298,6 +305,19 @@ class Engine:
             self._announce(job)
             self._changed()
 
+    def _hold(self) -> None:
+        """YouTube blocks this connection: pause everything instead of failing song by song."""
+        waiting = [job for job in self.jobs
+                   if job.mode != "cut" and not job.paused and not job.settled]
+        for job in waiting:
+            job.paused, job.notice = True, BLOCKED_NOTICE
+            for task in job.tasks:
+                if task.id in self._active:  # what is already downloaded may be finished
+                    task.control.pause()
+        if waiting:
+            log.warning("YouTube limits this connection, paused %d jobs", len(waiting))
+            self._on_blocked()
+
     def _stopped(self, job: Job, task: Task, exc: BaseException) -> None:
         """A task ended early: paused, cancelled or failed."""
         with self._lock:
@@ -306,6 +326,9 @@ class Engine:
                 self._discard(task)
             elif isinstance(exc, DownloadCancelled):
                 task.state = TaskState.QUEUED
+            elif describe(exc).kind == BLOCKED:
+                task.state = TaskState.QUEUED
+                self._hold()
             else:
                 failure: DownloadFailure = describe(exc)
                 log.warning("%s failed", task.track.label, exc_info=exc)

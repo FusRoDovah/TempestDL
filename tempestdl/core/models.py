@@ -162,6 +162,7 @@ class Job:
     error_kind: str = ""
     batch: int = 0
     announced: bool = False
+    notice: str = ""  # why the app paused this job by itself
 
     @property
     def state(self) -> JobState:

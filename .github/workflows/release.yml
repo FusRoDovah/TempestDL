@@ -6,7 +6,7 @@ on:
   push:
     tags: ["v*"]
   pull_request:  # only checks that the build still works
-    paths: [".github/workflows/release.yml", "TempestDL.spec", "build.bat", "requirements*.txt"]
+    paths: [".github/workflows/release.yml", "TempestDL.spec", "build.bat", "requirements*.txt", "tools/fetch_tools.py"]
 
 permissions:
   contents: read
@@ -45,6 +45,7 @@ jobs:
       - name: Test
         shell: cmd
         run: |
+          set "PATH=%CD%\bin;%PATH%"
           .venv\Scripts\python -m pytest -q || exit /b 1
           node --test tests/segments.test.mjs
 

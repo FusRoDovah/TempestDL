@@ -105,3 +105,13 @@ def test_user_videos_need_proof_of_the_channel(monkeypatch, info, accepted):
     wanted = track("delulu", "nihmune", artist_ids=["abc123"])
     video = found("delulu", "Nihmune Ch", kind=FAN)
     assert (matcher._from_own_channel(wanted, [video]) is not None) == accepted
+
+
+def test_a_block_is_not_reported_as_a_missing_song(monkeypatch):
+    def blocked(url):
+        raise Exception("ERROR: [youtube] x: Sign in to confirm you’re not a bot")
+
+    monkeypatch.setattr(matcher.ytdlp, "extract", blocked)
+    video = found("Delulu", "Akuma Nihmune Ch", album="", duration=142, kind=FAN)
+    with pytest.raises(Exception, match="not a bot"):
+        matcher._from_own_channel(track("delulu", "nihmune", duration=142), [video])

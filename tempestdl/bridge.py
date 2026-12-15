@@ -13,7 +13,7 @@ from typing import Any, Callable
 
 from tempestdl import __version__
 from tempestdl.core import cuts, paths, presenter
-from tempestdl.core.engine import Engine
+from tempestdl.core.engine import BLOCKED_NOTICE, Engine
 from tempestdl.core.errors import DownloadFailure, describe
 from tempestdl.core.models import Job, JobState
 from tempestdl.core.settings import CHOICES, SettingsStore
@@ -82,6 +82,12 @@ class Bridge:
         if settings.notifications:
             notifications.play(settings.notif_sound)
             self._tray.notify(text)
+
+    def _youtube_blocked(self) -> None:
+        """Called by the engine when it paused the queue by itself."""
+        self._push("error", f"Queue paused. {BLOCKED_NOTICE}")
+        if self._settings.get().notifications:
+            self._tray.notify(f"Queue paused. {BLOCKED_NOTICE}")
 
     # Reading ------------------------------------------------------------
 

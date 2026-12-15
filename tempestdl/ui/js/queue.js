@@ -185,6 +185,7 @@ function detailText(job, section) {
     const count = job.count > 1 ? `${job.failed} of ${job.count} failed · ` : '';
     return `Error: ${count}${job.error}`;
   }
+  if (job.notice) return job.notice;
   if (!job.folder) return 'Fetching title and tracks...';
   const progress = job.count > 1 && section !== 'finished' ? ` · ${job.done}/${job.count} files` : '';
   return `Folder: ${job.folder}${progress}`;

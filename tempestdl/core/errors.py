@@ -6,6 +6,7 @@ import errno
 import re
 
 NETWORK = "network"
+BLOCKED = "blocked"  # YouTube refuses this connection for a while
 GENERIC = "generic"
 
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
@@ -15,7 +16,9 @@ _NETWORK_HINTS = (
     "temporary failure in name resolution", "remote end closed", "max retries exceeded",
     "failed to resolve", "incompleteread", "winerror 10",
 )
-_TRANSIENT_HINTS = ("http error 403", "http error 429", "http error 5")
+_TRANSIENT_HINTS = ("http error 403", "http error 5")
+_BLOCKED_HINTS = ("not a bot", "http error 429", "http 429", "too many requests",
+                  "rate-limited by youtube")
 
 
 class DownloadFailure(Exception):
@@ -38,6 +41,8 @@ def describe(exc: BaseException) -> DownloadFailure:
 
     text = _ANSI.sub("", str(exc)).strip() or type(exc).__name__
     low = text.lower()
+    if any(hint in low for hint in _BLOCKED_HINTS):
+        return DownloadFailure("YouTube is limiting this connection", BLOCKED)
     if any(hint in low for hint in _NETWORK_HINTS):
         return DownloadFailure("Connection lost", NETWORK, retryable=True)
     text = _YTDLP_PREFIX.sub("", text.splitlines()[0], count=1)
