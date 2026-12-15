@@ -13,7 +13,7 @@ from tempestdl.core.control import Control
 from tempestdl.core.errors import DownloadFailure
 from tempestdl.system import tools
 
-_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 _LOUDNESS = "loudnorm=I=-14:TP=-1:LRA=11"
 
 AUDIO_FORMATS: dict[str, tuple[str, list[str]]] = {
@@ -45,7 +45,7 @@ def run(args: list[str], control: Control, duration: float | None = None,
     command = [program, "-hide_banner", "-nostdin", "-y", "-nostats", "-progress", "pipe:1", *args]
     with tempfile.TemporaryFile() as log_file:
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=log_file,
-                                   text=True, creationflags=_NO_WINDOW)
+                                   text=True, creationflags=NO_WINDOW)
         try:
             assert process.stdout
             for line in process.stdout:
@@ -68,20 +68,24 @@ def run(args: list[str], control: Control, duration: float | None = None,
 
 
 def probe(file: Path) -> dict:
-    """Duration and stream types of a media file."""
+    """Duration, pixel format and the first stream of each type. A cover is not a video."""
     program = tools.find("ffprobe")
     if not program:
         raise DownloadFailure("FFprobe was not found")
     result = subprocess.run(
-        [program, "-v", "error", "-show_entries", "format=duration:stream=codec_type,codec_name",
-         "-of", "json", str(file)],
-        capture_output=True, text=True, encoding="utf-8", creationflags=_NO_WINDOW)
+        [program, "-v", "error", "-show_entries", "format=duration:"
+         "stream=codec_type,codec_name,pix_fmt:stream_disposition=attached_pic", "-of", "json", str(file)],
+        capture_output=True, text=True, encoding="utf-8", creationflags=NO_WINDOW)
     if result.returncode:
-        raise DownloadFailure("The downloaded file is damaged")
+        raise DownloadFailure("The file is damaged or not a media file")
     data = json.loads(result.stdout)
+    streams = [s for s in data.get("streams", [])
+               if not s.get("disposition", {}).get("attached_pic")]
     return {
         "duration": float(data.get("format", {}).get("duration") or 0) or None,
-        "streams": {s["codec_type"]: s.get("codec_name") for s in data.get("streams", [])},
+        "pixels": next((s["pix_fmt"] for s in streams if s.get("pix_fmt")), None),
+        "streams": {s["codec_type"]: s.get("codec_name") for s in reversed(streams)
+                    if s.get("codec_type") in ("audio", "video")},
     }
 
 

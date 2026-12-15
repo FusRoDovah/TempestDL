@@ -3,6 +3,7 @@
 // the refresh. All text goes through textContent: titles come from the web.
 
 import { request } from './api.js';
+import { cutTask } from './editor.js';
 import * as fmt from './format.js';
 import { confirm, toast } from './toast.js';
 
@@ -53,6 +54,7 @@ const CARD = `
       ${action('pause', 'pause', 'Pause', `${NEUTRAL} hover:border-status-paused`)}
       ${action('resume', 'play_arrow', 'Resume', `${NEUTRAL} hover:border-status-downloading`)}
       ${action('retry', 'refresh', 'Retry failed', `${NEUTRAL} hover:border-status-downloading`)}
+      ${action('cut', 'content_cut', 'Cut segments', `${NEUTRAL} hover:border-status-downloading`)}
       ${action('open', 'folder_open', 'Open folder', `${NEUTRAL} hover:border-status-complete hover:text-status-complete`)}
       ${action('remove', 'close', 'Cancel download', 'border-status-error text-status-error hover:bg-status-error/10')}
     </div>
@@ -127,6 +129,14 @@ const ACTIONS = {
   resume: (job) => request('resume', job.id),
   retry: (job) => request('retry', job.id),
   open: (job) => request('open_folder', job.id),
+  cut: (job) => {
+    if (job.file) {
+      cutTask(job.file);
+      return;
+    }
+    expanded.add(job.id);
+    toast('Choose a file from the list with the scissors next to it');
+  },
   streams: (job) => {
     if (!expanded.delete(job.id)) expanded.add(job.id);
   },
@@ -137,6 +147,11 @@ const ACTIONS = {
       text: `Remove "${job.title}" from the list? The downloaded files stay on your disk.`,
       keep: 'Keep in List',
       proceed: 'Remove',
+    } : job.mode === 'cut' ? {
+      title: 'Cancel Cut?',
+      text: `Cancel cutting "${job.title}"? The original file stays unchanged.`,
+      keep: 'Keep Cutting',
+      proceed: 'Cancel Cut',
     } : {
       title: 'Cancel Download?',
       text: `Cancel "${job.title}" and discard partial files? Files that are already finished stay on your disk.`,
@@ -145,12 +160,14 @@ const ACTIONS = {
     });
     if (!confirmed) return;
     await request('remove', job.id);
-    toast(done ? 'Removed from the list' : 'Download cancelled and removed from the queue');
+    toast(done ? 'Removed from the list'
+      : `${job.mode === 'cut' ? 'Cut' : 'Download'} cancelled and removed from the queue`);
   },
 };
 
 function cardIcon(job, section) {
   if (section === 'failed') return job.network ? 'wifi_off' : 'warning';
+  if (job.mode === 'cut') return 'content_cut';
   if (job.mode === 'youtube') return 'smart_display';
   return job.playlist ? 'queue_music' : 'music_note';
 }
@@ -179,6 +196,7 @@ function infoText(job, section) {
     if (job.speed >= 1) return `${fmt.speed(job.speed)} · ${fmt.duration(job.eta)}`;
     return job.stage || 'Working';
   }
+  if (job.mode === 'cut') return '';
   if (section === 'finished') return job.downloaded ? fmt.bytes(job.downloaded) : 'Already there';
   return job.size ? `${fmt.bytes(job.downloaded)} / ${fmt.bytes(job.size)}` : '';
 }
@@ -207,10 +225,15 @@ function showStreams(box, streams) {
     if (!row) {
       row = document.createElement('div');
       row.className = 'flex items-center justify-between gap-gutter-md font-mono text-mono-sm shrink-0';
-      row.innerHTML = '<span class="truncate"></span><span class="tabular-nums truncate shrink-0 max-w-[60%]"></span>';
+      row.innerHTML = '<span class="truncate flex-1"></span><span class="tabular-nums truncate shrink-0 max-w-[60%]"></span>'
+        + '<button type="button" title="Cut segments" aria-label="Cut segments" class="inline-flex shrink-0 text-dark-on-surface-variant hover:text-status-downloading">'
+        + `${icon('content_cut', 'text-body-md')}</button>`;
+      row.children[2].addEventListener('click', (event) => cutTask(event.currentTarget.dataset.task));
       box.append(row);
     }
-    const [name, info] = row.children;
+    const [name, info, cut] = row.children;
+    cut.dataset.task = stream.id;
+    cut.hidden = stream.state !== 'done';
     setText(name, `${String(index + 1).padStart(2, '0')}. ${stream.name}`);
     name.title = stream.match ? `YouTube source: ${stream.match}` : stream.name;
     setText(info, streamInfo(stream));
@@ -266,6 +289,7 @@ function showCard(card, job, section) {
   actions.pause.hidden = section !== 'running' && section !== 'queued';
   actions.resume.hidden = section !== 'paused';
   actions.retry.hidden = section !== 'failed';
+  actions.cut.hidden = !job.done || (section !== 'finished' && !failed);
   actions.open.hidden = section !== 'finished' && !(failed && job.done);
   const removeLabel = section === 'finished' ? 'Remove from list' : 'Cancel download';
   setText(actions.remove.firstElementChild, section === 'finished' ? 'delete' : 'close');

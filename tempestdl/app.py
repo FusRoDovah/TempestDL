@@ -60,5 +60,6 @@ def main() -> None:
     window.events.closed += tray.close
     log.info("Started")
     webview.start(icon=str(paths.resource("ui", "icon.ico")), private_mode=True)
+    bridge._close()
     engine.shutdown()
     log.info("Closed")

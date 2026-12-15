@@ -1,7 +1,9 @@
 // Starts the interface and refreshes it from the engine's snapshot.
 
 import { call } from './api.js';
+import { initEditor } from './editor.js';
 import { initIntake } from './intake.js';
+import { initPicker } from './picker.js';
 import { expandedIds, initQueue, showQueue } from './queue.js';
 import { initSettings, showDisk } from './settings.js';
 import { initTelemetry, showTelemetry } from './telemetry.js';
@@ -28,5 +30,7 @@ initSettings(boot);
 initTelemetry();
 initIntake();
 initQueue();
+initEditor();
+initPicker();
 boot.problems.forEach((text) => toast(text, 'error'));
 refresh();
