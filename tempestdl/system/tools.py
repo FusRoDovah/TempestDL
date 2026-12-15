@@ -21,8 +21,9 @@ def problems() -> list[str]:
     """Missing programs, as messages for the user."""
     found = []
     if not (find("ffmpeg") and find("ffprobe")):
-        found.append("FFmpeg was not found. Install it or put ffmpeg.exe and ffprobe.exe "
-                     "into the bin folder. Downloads will fail without it.")
+        found.append("FFmpeg is missing from the bin folder. Please unpack TempestDL again "
+                     "completely. Downloads will fail without it.")
     if not (find("deno") or find("node")):
-        found.append("Deno was not found. Some YouTube downloads will fail without it.")
+        found.append("Deno is missing from the bin folder. Some YouTube downloads will fail "
+                     "without it.")
     return found

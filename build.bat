@@ -1,5 +1,6 @@
 @echo off
-rem Builds dist\TempestDL\TempestDL.exe. Installs what the build needs first.
+rem Builds dist\TempestDL\TempestDL.exe, complete with FFmpeg and Deno.
+rem Installs what the build needs first.
 setlocal
 cd /d "%~dp0"
 title Building TempestDL
@@ -13,14 +14,16 @@ if exist "%APP%\TempestDL.exe" (
 echo [1/3] Checking dependencies. The first time takes a few minutes...
 if not exist ".venv\Scripts\python.exe" py -3 -m venv .venv || goto nopython
 ".venv\Scripts\python.exe" -m pip install -q --disable-pip-version-check -r requirements-dev.txt || goto failed
+".venv\Scripts\python.exe" tools\fetch_tools.py || goto failed
 
 echo [2/3] Building. This takes one to three minutes...
 echo       Lines with INFO or WARNING are normal.
 ".venv\Scripts\python.exe" -m PyInstaller TempestDL.spec --noconfirm --log-level WARN --distpath build\out || goto failed
 
 echo [3/3] Copying to dist\TempestDL...
-rem Replaces the old version but keeps a "bin" folder with FFmpeg and Deno.
-robocopy "build\out\TempestDL" "%APP%" /MIR /XD "%APP%\bin" /R:2 /W:1 /NFL /NDL /NJH /NJS /NP >nul
+robocopy "bin" "build\out\TempestDL\bin" /E /R:2 /W:1 /NFL /NDL /NJH /NJS /NP >nul
+if errorlevel 8 goto failed
+robocopy "build\out\TempestDL" "%APP%" /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 goto failed
 rmdir /s /q build
 
