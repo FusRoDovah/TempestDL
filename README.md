@@ -10,8 +10,10 @@ links to the same Spotify artist. If there is no exact match, the track is repor
 
 ## Start
 
+- **Finished program:** download the ZIP from the *Releases* page on GitHub, unpack it and start
+  `TempestDL.exe`.
 - **From source:** double-click `TempestDL.bat`. The first start installs the dependencies.
-- **As a program:** double-click `build.bat` once, then start `dist\TempestDL\TempestDL.exe`.
+- **Build it yourself:** double-click `build.bat` once, then start `dist\TempestDL\TempestDL.exe`.
   Keep the whole folder together.
 
 Required: Windows 10/11, [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) and
@@ -86,3 +88,11 @@ node --test tests/segments.test.mjs
 build.bat                                               # builds dist\TempestDL
 cd tools\ui && npm install && npm run build              # only after changing CSS classes
 ```
+
+### New release
+
+1. Raise `__version__` in `tempestdl/__init__.py` and merge it into `main`.
+2. Push a tag with the same number: `git tag v1.1.0` and `git push origin v1.1.0`.
+
+GitHub then builds the program, runs the tests and publishes the ZIP
+(`.github/workflows/release.yml`).
