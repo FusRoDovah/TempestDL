@@ -37,6 +37,14 @@ def extract(url: str, **options: Any) -> dict[str, Any]:
         return ydl.sanitize_info(ydl.extract_info(url, download=False))
 
 
+def download_file(file: dict[str, Any], target: Path, headers: dict[str, str] | None) -> None:
+    """Download one additional file, such as a subtitle, that extract() has listed."""
+    import yt_dlp
+    target.unlink(missing_ok=True)  # may be left over from before a pause
+    with yt_dlp.YoutubeDL(_base_options()) as ydl:
+        ydl.dl(str(target), {"http_headers": headers or {}} | file, subtitle=True)
+
+
 class _Progress:
     """Adds up the parts of a download (video and audio come separately)."""
 

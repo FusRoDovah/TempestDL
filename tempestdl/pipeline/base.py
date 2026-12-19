@@ -7,7 +7,7 @@ Register new kinds of tasks in HANDLERS in `tempestdl/pipeline/registry.py`.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -29,9 +29,17 @@ class Context:
 
 
 @dataclass
+class Subtitle:
+    file: Path
+    language: str  # three letters as used in MP4 files, "und" if unknown
+    name: str
+
+
+@dataclass
 class Transferred:
     file: Path
     info: dict[str, Any]
+    subtitles: list[Subtitle] = field(default_factory=list)
 
 
 class Handler(Protocol):
