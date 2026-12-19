@@ -49,6 +49,8 @@ exactly and without loss. Videos are encoded again, because only that allows exa
 - YouTube streams are lossy (about 130 kbit/s Opus). FLAC avoids a second loss but does not add
   quality; MP3 or AAC files sound practically the same and are much smaller.
 - Private Spotify playlists and "Liked Songs" cannot be read. Make the playlist public first.
+- Videos contain their chapter markers and all subtitles provided by the creator. Automatic captions
+  are left out. Cutting a video removes both, because their times would no longer fit.
 - Beets changes tags only when MusicBrainz has a confident match. Otherwise the Spotify tags stay.
 - Quality and folders apply to links queued afterwards. Rate limit and parallel downloads apply
   immediately.
