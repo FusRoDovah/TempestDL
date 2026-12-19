@@ -14,6 +14,12 @@ log = logging.getLogger(__name__)
 
 _HEIGHTS = {"2160p 4K": 2160, "1080p60 MP4": 1080, "720p MP4": 720}
 
+CHAPTER_OPTIONS = {
+    "postprocessors": [{"key": "FFmpegVideoRemuxer", "preferedformat": "mp4"},
+                       {"key": "FFmpegMetadata", "add_chapters": True}],
+    "postprocessor_args": {"metadata+ffmpeg_o": ffmpeg.MP4_TIME_UNIT},
+}
+
 
 class VideoHandler:
     def transfer(self, ctx: Context) -> Transferred:
@@ -27,8 +33,7 @@ class VideoHandler:
             format="bv" if options.stream_mode == "Video Only" else "bv*+ba/b",
             format_sort=order,
             merge_output_format="mp4",
-            postprocessors=[{"key": "FFmpegVideoRemuxer", "preferedformat": "mp4"},
-                            {"key": "FFmpegMetadata", "add_chapters": True}],
+            **CHAPTER_OPTIONS,
         )
         ctx.task.stage = "Subtitles"
         return Transferred(file, info, subtitles.fetch(info, ctx.workdir, ctx.task.control))
@@ -51,7 +56,7 @@ class VideoHandler:
             file = ctx.workdir / "final.mp4"
             ffmpeg.run(["-i", str(media.file), "-map", "0:v:0",
                         *ffmpeg.video_codec_args(options.video_codec, options.compression),
-                        *audio, "-movflags", "+faststart", str(file)],
+                        *audio, *ffmpeg.MP4_TIME_UNIT, "-movflags", "+faststart", str(file)],
                        task.control, details["duration"], on_progress)
         if media.subtitles:
             task.stage = "Adding subtitles"
@@ -77,7 +82,7 @@ def subtitle_args(video: Path, found: list[Subtitle], output: Path) -> list[str]
                  f"-metadata:s:s:{index}", f"title={subtitle.name}",
                  f"-metadata:s:s:{index}", f"handler_name={subtitle.name}"]
     return [*inputs, *maps, "-map_metadata", "0", "-map_chapters", "0", "-c", "copy",
-            "-c:s", "mov_text", "-movflags", "+faststart", str(output)]
+            "-c:s", "mov_text", *ffmpeg.MP4_TIME_UNIT, "-movflags", "+faststart", str(output)]
 
 
 def describe(media: Transferred) -> str:
