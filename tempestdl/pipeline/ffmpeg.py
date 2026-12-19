@@ -14,6 +14,9 @@ from tempestdl.core.errors import DownloadFailure
 from tempestdl.system import tools
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+# FFmpeg 9 otherwise picks such a fine time unit for some files that the length of a chapter no
+# longer fits into its field. It then drops the chapter.
+MP4_TIME_UNIT = ["-movie_timescale", "1000"]
 _LOUDNESS = "loudnorm=I=-14:TP=-1:LRA=11"
 
 AUDIO_FORMATS: dict[str, tuple[str, list[str]]] = {
