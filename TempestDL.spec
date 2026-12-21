@@ -11,7 +11,7 @@ hiddenimports = collect_submodules("tempestdl")
 
 # These packages load modules or data files by name at runtime.
 for package in ("beets", "beetsplug", "pykakasi", "spotdl", "SpotipyFree",
-                "spotapi", "ytmusicapi", "yt_dlp", "yt_dlp_ejs", "mediafile"):
+                "spotapi", "ytmusicapi", "yt_dlp", "yt_dlp_ejs", "mediafile", "tempest_themes"):
     found = collect_all(package)
     datas += found[0]
     binaries += found[1]
