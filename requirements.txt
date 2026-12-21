@@ -7,4 +7,4 @@ pywebview==6.2.1
 requests
 spotdl==4.6.0
 yt-dlp[default]>=2026.12.12
-tempest-themes @ git+https://github.com/FusRoDovah/TempestThemes@v0.2.1
+tempest-themes @ git+https://github.com/FusRoDovah/TempestThemes@v0.2.2
