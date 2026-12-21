@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="tt/web/fonts.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/tempest.css">
+  <link rel="stylesheet" href="tt/motifs/animations.css">
   <script src="tt/web/tempest-theme.data.js"></script>
   <script src="tt/web/tempest-theme.js"></script>
   <script type="module" src="js/main.js"></script>
@@ -17,7 +18,9 @@
   <div id="app-shell" data-status="idle" class="relative min-h-screen overflow-hidden flex flex-col">
 
     <!-- Animated Reincarnated as a Slime (Tempest Magicule & Rimuru Silhouette) Background Ornaments -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-25">
+    <!-- The Tempest theme's own background art, when it has one, replaces the ornaments (tempest.js) -->
+    <div id="motif" aria-hidden="true" hidden></div>
+    <div id="ornaments" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-25">
       <!-- Top-Right Great Sage Magic Circle + Rimuru Slime Ornament -->
       <svg viewBox="0 0 520 520" class="absolute -top-24 -right-24 w-[520px] h-[520px]" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g class="magic-ring-outer" stroke="var(--slime-color)" stroke-width="1.2" stroke-opacity="0.55">
@@ -556,6 +559,15 @@
                 <span class="text-body-sm">Theme</span>
               </span>
               <select id="tempest-theme-select" aria-label="Tempest theme for TempestDL" class="max-w-[60%] px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+            </label>
+            <label id="tempest-art-row" class="flex items-center justify-between gap-gutter-md cursor-pointer" title="The animated background art of the theme, where it has one. Off shows the slimes instead" hidden>
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md status-accent-text" aria-hidden="true">wallpaper</span>
+                <span class="text-body-md text-dark-on-surface">Theme background art</span>
+              </span>
+              <button id="theme-art-toggle" data-setting="theme_art" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
             </label>
           </div>
         </section>

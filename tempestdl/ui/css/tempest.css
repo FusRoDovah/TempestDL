@@ -28,3 +28,16 @@
 [data-theme="tempest"] #app-shell[data-status="idle"] { --slime-color: var(--t-secondary); --slime-secondary: var(--t-primary); }
 [data-theme="tempest"] :is(.font-display, .font-headline, .font-title) { font-family: var(--t-font-heading); }
 [data-theme="tempest"] :is(body, .font-body, .font-label) { font-family: var(--t-font-body); }
+
+/* The theme's animated background art (tempest.js), in place of the ornaments. Panels stay solid,
+   so it shows around them. Paused with Windows' "Animation effects" off. */
+#motif { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#motif > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(var(--t-motif-opacity, .65) * .6); }
+[data-art="on"] #ornaments { display: none; }
+@media (prefers-reduced-motion: reduce) { #motif * { animation: none !important; } }
+/* With the art showing, panels take the theme's own opacity, so a translucent theme lets the art
+   shine through as it was designed to. Opaque themes look the same; header and dialogs stay as they are. */
+[data-art="on"] .bg-dark-surface-container-lowest { background-color: var(--t-surface-lowest); }
+[data-art="on"] .bg-dark-surface-container-low { background-color: var(--t-surface-low); }
+[data-art="on"] .bg-dark-surface-container { background-color: var(--t-surface); }
+[data-art="on"] .bg-dark-surface-container-high { background-color: var(--t-surface-high); }

@@ -16,7 +16,7 @@ from typing import Any
 
 log = logging.getLogger(__name__)
 APP_ID = "tempestdl"
-PARTS = ("web", "fonts")  # what the page loads: the adapter, its data and the fonts
+PARTS = ("web", "fonts", "motifs")  # what the page loads: the adapter, its data, the fonts, the art animations
 
 
 def prepare_page_files(ui: Path) -> None:
@@ -31,7 +31,8 @@ def prepare_page_files(ui: Path) -> None:
 
     target = ui / "tt"
     stamp = target / "version.txt"
-    if stamp.is_file() and stamp.read_text(encoding="utf-8").strip() == __version__:
+    if (stamp.is_file() and stamp.read_text(encoding="utf-8").strip() == __version__
+            and all((target / part).is_dir() for part in PARTS)):
         return
     shutil.rmtree(target, ignore_errors=True)
     for part in PARTS:
@@ -51,8 +52,9 @@ class Themes:
             log.warning("The shared theme folder could not be prepared; the built-in themes are used", exc_info=True)
 
     def current(self) -> dict[str, Any]:
+        """The theme DL shows now, with its background art (None if it has none)."""
         r = self.store.resolve()
-        return {"theme": r.theme.data, "source": r.source, "reason": r.reason}
+        return {"theme": r.theme.data, "motif": r.motif_svg, "source": r.source, "reason": r.reason}
 
     def overview(self) -> dict[str, Any]:
         """The themes to choose from and DL's own choice (None: it follows the global theme)."""

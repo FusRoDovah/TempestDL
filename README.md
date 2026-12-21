@@ -65,6 +65,9 @@ exactly and without loss. Videos are encoded again, because only that allows exa
   downloads and how far they are, which Home shows on its dashboard. The file stays on this computer;
   *Share with TempestHome* in the settings switches it off and removes it. DL works the same without
   TempestHome.
+- With *Look: Tempest theme*, a theme that has animated background art shows it in place of the
+  slimes, and translucent theme colors let it shine through the panels. *Theme background art* in
+  the settings switches it off; with Windows' animation effects off it stands still.
 - If YouTube downloads suddenly fail, update: `.venv\Scripts\python -m pip install -U "yt-dlp[default]" spotdl`
 
 Settings, queue, log and the Beets configuration (`beets\config.yaml`) are in `%APPDATA%\TempestDL`.

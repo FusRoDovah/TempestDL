@@ -47,6 +47,7 @@ class Settings:
     home_share: bool = True  # recent downloads for TempestHome (system/shared.py)
     notif_sound: str = "Rimuru Chime"
     look: str = "Classic"
+    theme_art: bool = True  # the Tempest theme's animated background art, when it has one
 
     @property
     def rate_bytes(self) -> float:
