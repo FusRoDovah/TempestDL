@@ -540,6 +540,16 @@
               <select id="look-select" data-setting="look" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
             </label>
 
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer" title="Your recent downloads appear on the dashboard of TempestHome. Stays on this computer, in the shared Tempest folder">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md status-accent-text" aria-hidden="true">link</span>
+                <span class="text-body-md text-dark-on-surface">Share with TempestHome</span>
+              </span>
+              <button id="home-share-toggle" data-setting="home_share" type="button" role="switch" aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
             <label id="tempest-theme-row" class="flex items-center justify-between gap-gutter-sm" hidden>
               <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">format_paint</span>

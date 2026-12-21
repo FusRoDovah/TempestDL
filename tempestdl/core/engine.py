@@ -14,7 +14,7 @@ from yt_dlp.utils import DownloadCancelled
 from tempestdl.core import cuts, paths, planner
 from tempestdl.core.control import Cancelled, Control, RateLimiter
 from tempestdl.core.errors import BLOCKED, DownloadFailure, describe
-from tempestdl.core.models import Job, JobState, Task, TaskState
+from tempestdl.core.models import Job, JobState, Task, TaskState, now_iso
 from tempestdl.core.settings import Settings, SettingsStore
 from tempestdl.pipeline import folder_cover
 from tempestdl.pipeline.base import Context, Transferred
@@ -340,6 +340,7 @@ class Engine:
     def _announce(self, job: Job) -> None:
         if job.settled and not job.announced and job in self.jobs:
             job.announced = True
+            job.settled_at = now_iso()
             self._on_settled(job)
 
     def _picture_folder(self, job: Job, task: Task) -> None:

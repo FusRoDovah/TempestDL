@@ -21,9 +21,11 @@ from tempestdl.editor.media_server import MediaServer
 from tempestdl.editor.session import Session
 from tempestdl.sources import find_source, spotify_profile
 from tempestdl.system import notifications, tools
+from tempestdl.system.shared import Shared
 from tempestdl.system.themes import Themes
 
 log = logging.getLogger(__name__)
+SHARE_EVERY = 3  # seconds between two updates of what TempestHome may show
 
 
 def _reply(method: Callable[..., Any]) -> Callable[..., dict[str, Any]]:
@@ -54,13 +56,29 @@ class Bridge:
         self._media = MediaServer()
         self._session: Session | None = None
         self._themes = themes or Themes()
+        self._shared = Shared(self._themes.store.root)
+        self._share_stop = threading.Event()
 
     def _attach(self, window: Any) -> None:
         self._window = window
         # Theme changes made in TempestHome or any other Tempest app show up at once.
         self._themes.watch(lambda: window.evaluate_js("window.tempestThemeChanged && window.tempestThemeChanged()"))
+        threading.Thread(target=self._share_loop, daemon=True, name="share").start()
+
+    def _share(self) -> None:
+        try:
+            items = self._engine.view(lambda jobs, _active, _batch: self._shared.items(jobs))
+            self._shared.write(items, self._settings.get().home_share)
+        except OSError:
+            log.warning("The file for TempestHome could not be updated", exc_info=True)
+
+    def _share_loop(self) -> None:
+        while not self._share_stop.wait(SHARE_EVERY):
+            self._share()
 
     def _close(self) -> None:
+        self._share_stop.set()
+        self._share()  # the last state, so Home does not show a download as still running
         self._themes.close()
         if self._session:
             self._session.close()
@@ -226,6 +244,8 @@ class Bridge:
     def set_setting(self, key: str, value: Any) -> dict[str, Any]:
         settings = self._settings.set(key, value)
         self._disk_read = 0.0
+        if key == "home_share":
+            self._share()  # switching off removes the shared file at once
         return asdict(settings)
 
     # Tempest themes, shared with every Tempest app ----------------------

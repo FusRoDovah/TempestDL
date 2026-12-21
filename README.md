@@ -61,6 +61,10 @@ exactly and without loss. Videos are encoded again, because only that allows exa
   therefore slowed down to about 260 per hour after the first 40 songs. If YouTube blocks anyway,
   the queue pauses by itself: wait a few hours, then resume.
 - After a restart, unfinished downloads wait as *Paused* and continue where they stopped.
+- For TempestHome, DL keeps `%APPDATA%\Tempest\activity\tempestdl.json` up to date with your recent
+  downloads and how far they are, which Home shows on its dashboard. The file stays on this computer;
+  *Share with TempestHome* in the settings switches it off and removes it. DL works the same without
+  TempestHome.
 - If YouTube downloads suddenly fail, update: `.venv\Scripts\python -m pip install -U "yt-dlp[default]" spotdl`
 
 Settings, queue, log and the Beets configuration (`beets\config.yaml`) are in `%APPDATA%\TempestDL`.

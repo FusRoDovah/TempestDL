@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import datetime, timezone
 from dataclasses import asdict, dataclass, field, fields
 from enum import StrEnum
 from typing import Any
@@ -31,6 +32,10 @@ class JobState(StrEnum):
     PAUSED = "paused"
     FAILED = "failed"
     DONE = "done"
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def new_id() -> str:
@@ -163,6 +168,8 @@ class Job:
     batch: int = 0
     announced: bool = False
     notice: str = ""  # why the app paused this job by itself
+    added_at: str = field(default_factory=now_iso)
+    settled_at: str = ""
 
     @property
     def state(self) -> JobState:
