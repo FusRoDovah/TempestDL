@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TempestDL</title>
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="tt/web/fonts.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/tempest.css">
+  <script src="tt/web/tempest-theme.data.js"></script>
+  <script src="tt/web/tempest-theme.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
@@ -526,6 +530,22 @@
                 <span class="text-body-sm">Sound</span>
               </span>
               <select id="notif-sound-select" data-setting="notif_sound" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">palette</span>
+                <span class="text-body-sm">Look</span>
+              </span>
+              <select id="look-select" data-setting="look" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
+            </label>
+
+            <label id="tempest-theme-row" class="flex items-center justify-between gap-gutter-sm" hidden>
+              <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">format_paint</span>
+                <span class="text-body-sm">Theme</span>
+              </span>
+              <select id="tempest-theme-select" aria-label="Tempest theme for TempestDL" class="max-w-[60%] px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-mono text-mono-sm focus-visible:ring-2 focus-visible:ring-status-downloading focus:outline-none"></select>
             </label>
           </div>
         </section>

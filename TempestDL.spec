@@ -1,7 +1,11 @@
 # Build with: build.bat
 from PyInstaller.utils.hooks import collect_all, collect_submodules, copy_metadata
 
+from tempest_themes import data_dir
+
 datas = [("tempestdl/ui", "tempestdl/ui")]
+# The Tempest themes: the page loads the adapter and the fonts from ui/tt.
+datas += [(str(data_dir() / part), f"tempestdl/ui/tt/{part}") for part in ("web", "fonts")]
 binaries = []
 hiddenimports = collect_submodules("tempestdl")
 

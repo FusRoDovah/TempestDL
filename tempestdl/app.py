@@ -45,12 +45,17 @@ def main() -> None:
     from tempestdl.core.engine import Engine
     from tempestdl.core.settings import SettingsStore
     from tempestdl.system.notifications import Tray
+    from tempestdl.system.themes import prepare_page_files
 
     settings = SettingsStore(paths.config_dir() / "settings.json")
     tray = Tray()
     engine = Engine(settings, paths.config_dir() / "queue.json", paths.temp_dir(),
                     on_settled=lambda job: bridge._job_settled(job),
                     on_blocked=lambda: bridge._youtube_blocked())
+    try:
+        prepare_page_files(paths.resource("ui"))
+    except OSError:
+        log.warning("The theme files could not be copied next to the page", exc_info=True)
     bridge = Bridge(engine, settings, tray)
     window = webview.create_window(
         APP_NAME, str(paths.resource("ui", "index.html")), js_api=bridge,

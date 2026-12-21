@@ -2,6 +2,7 @@
 
 import { request } from './api.js';
 import { bytes } from './format.js';
+import { initTempest, tempestLook } from './tempest.js';
 
 const $ = (id) => document.getElementById(id);
 const controls = [...document.querySelectorAll('[data-setting]')];
@@ -19,6 +20,7 @@ function show(el, value) {
 
 function apply(settings) {
   current = settings;
+  tempestLook(settings);
   controls.forEach((el) => show(el, settings[el.dataset.setting]));
 
   modeButtons.forEach((btn) => {
@@ -74,6 +76,7 @@ export function initSettings({ settings, choices }) {
   controls.filter((el) => el.tagName === 'SELECT' && !el.options.length).forEach((el) => {
     choices[el.dataset.setting].forEach((name) => el.add(new Option(name, name)));
   });
+  initTempest();
   apply(settings);
 
   controls.forEach((el) => {

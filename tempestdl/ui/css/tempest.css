@@ -1,0 +1,30 @@
+/* The Tempest theme: DL's colour variables (see tools/ui/tailwind.config.js) point at the
+   shared theme, set by tempest-theme.js. Only active with Look = "Tempest theme", so the
+   Classic look stays exactly as it was. The animated slime stays and takes the theme's colours. */
+[data-theme="tempest"] {
+  --c-status-downloading: var(--t-primary-rgb); --c-status-idle: var(--t-secondary-rgb);
+  --c-status-paused: var(--t-warning-rgb); --c-status-complete: var(--t-success-rgb);
+  --c-status-error: var(--t-danger-rgb); --c-status-overwrite: var(--t-accent-rgb); --c-neon-violet: var(--t-secondary-rgb);
+  --c-dark-primary: var(--t-primary-rgb); --c-dark-on-primary: var(--t-on-primary-rgb);
+  --c-dark-primary-container: var(--t-primary-rgb); --c-dark-on-primary-container: var(--t-on-primary-rgb);
+  --c-dark-secondary: var(--t-secondary-rgb); --c-dark-on-secondary: var(--t-on-secondary-rgb);
+  --c-dark-secondary-container: var(--t-surface-highest-rgb); --c-dark-on-secondary-container: var(--t-on-surface-rgb);
+  --c-dark-tertiary: var(--t-accent-rgb); --c-dark-on-tertiary: var(--t-background-rgb);
+  --c-dark-tertiary-container: var(--t-warning-rgb); --c-dark-on-tertiary-container: var(--t-background-rgb);
+  --c-dark-error: var(--t-danger-rgb); --c-dark-on-error: var(--t-on-danger-rgb);
+  --c-dark-error-container: var(--t-danger-rgb); --c-dark-on-error-container: var(--t-on-danger-rgb);
+  --c-dark-background: var(--t-background-rgb); --c-dark-on-background: var(--t-on-surface-rgb);
+  --c-dark-surface: var(--t-surface-low-rgb);
+  --c-dark-surface-container-lowest: var(--t-surface-lowest-rgb); --c-dark-surface-container-low: var(--t-surface-low-rgb);
+  --c-dark-surface-container: var(--t-surface-rgb); --c-dark-surface-container-high: var(--t-surface-high-rgb);
+  --c-dark-surface-container-highest: var(--t-surface-highest-rgb);
+  --c-dark-on-surface: var(--t-on-surface-rgb); --c-dark-on-surface-variant: var(--t-on-surface-variant-rgb);
+  --c-dark-outline: var(--t-outline-rgb); --c-dark-outline-variant: var(--t-border-rgb);
+}
+[data-theme="tempest"] #app-shell,
+[data-theme="tempest"] #app-shell[data-status] { --slime-color: var(--t-primary); --slime-secondary: var(--t-secondary); }
+[data-theme="tempest"] #app-shell[data-status="paused"] { --slime-color: var(--t-warning); --slime-secondary: var(--t-outline); }
+[data-theme="tempest"] #app-shell[data-status="complete"] { --slime-color: var(--t-success); --slime-secondary: var(--t-primary); }
+[data-theme="tempest"] #app-shell[data-status="idle"] { --slime-color: var(--t-secondary); --slime-secondary: var(--t-primary); }
+[data-theme="tempest"] :is(.font-display, .font-headline, .font-title) { font-family: var(--t-font-heading); }
+[data-theme="tempest"] :is(body, .font-body, .font-label) { font-family: var(--t-font-body); }

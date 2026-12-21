@@ -17,6 +17,7 @@ CHOICES: dict[str, tuple[str, ...]] = {
     "stream_mode": ("Video + Audio", "Video Only", "Audio Only"),
     "rate_unit": ("MB/s", "Mbps", "KB/s", "Kbps"),
     "notif_sound": ("Rimuru Chime", "Great Sage Ping", "Magicule Pulse", "Silent"),
+    "look": ("Classic", "Tempest theme"),
 }
 RANGES = {"rate_value": (1, 100), "max_parallel": (1, 8)}
 UNIT_BYTES = {"MB/s": 1_000_000, "Mbps": 125_000, "KB/s": 1_000, "Kbps": 125}
@@ -44,6 +45,7 @@ class Settings:
     max_parallel: int = 4
     notifications: bool = True
     notif_sound: str = "Rimuru Chime"
+    look: str = "Classic"
 
     @property
     def rate_bytes(self) -> float:

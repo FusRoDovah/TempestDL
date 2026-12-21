@@ -21,6 +21,7 @@ from tempestdl.editor.media_server import MediaServer
 from tempestdl.editor.session import Session
 from tempestdl.sources import find_source, spotify_profile
 from tempestdl.system import notifications, tools
+from tempestdl.system.themes import Themes
 
 log = logging.getLogger(__name__)
 
@@ -40,7 +41,8 @@ def _reply(method: Callable[..., Any]) -> Callable[..., dict[str, Any]]:
 class Bridge:
     # pywebview exposes every public attribute, so the rest is private.
 
-    def __init__(self, engine: Engine, settings: SettingsStore, tray: notifications.Tray) -> None:
+    def __init__(self, engine: Engine, settings: SettingsStore, tray: notifications.Tray,
+                 themes: Themes | None = None) -> None:
         self._engine = engine
         self._settings = settings
         self._tray = tray
@@ -51,11 +53,15 @@ class Bridge:
         self._disk_read = 0.0
         self._media = MediaServer()
         self._session: Session | None = None
+        self._themes = themes or Themes()
 
     def _attach(self, window: Any) -> None:
         self._window = window
+        # Theme changes made in TempestHome or any other Tempest app show up at once.
+        self._themes.watch(lambda: window.evaluate_js("window.tempestThemeChanged && window.tempestThemeChanged()"))
 
     def _close(self) -> None:
+        self._themes.close()
         if self._session:
             self._session.close()
             self._session = None
@@ -221,6 +227,21 @@ class Bridge:
         settings = self._settings.set(key, value)
         self._disk_read = 0.0
         return asdict(settings)
+
+    # Tempest themes, shared with every Tempest app ----------------------
+
+    @_reply
+    def theme_current(self) -> dict[str, Any]:
+        return self._themes.current()
+
+    @_reply
+    def tempest_themes(self) -> dict[str, Any]:
+        return self._themes.overview()
+
+    @_reply
+    def set_tempest_theme(self, theme: str | None) -> dict[str, Any]:
+        """DL's own theme, or None to follow the global Tempest theme."""
+        return self._themes.choose(theme)
 
     @_reply
     def choose_folder(self, key: str) -> dict[str, Any] | None:
