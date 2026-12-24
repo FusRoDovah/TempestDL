@@ -20,7 +20,17 @@
   --c-dark-surface-container-highest: var(--t-surface-highest-rgb);
   --c-dark-on-surface: var(--t-on-surface-rgb); --c-dark-on-surface-variant: var(--t-on-surface-variant-rgb);
   --c-dark-outline: var(--t-outline-rgb); --c-dark-outline-variant: var(--t-border-rgb);
+  --radius-sm: var(--t-radius-sm); --radius: var(--t-radius); --radius-md: var(--t-radius-md);
+  --radius-lg: var(--t-radius-lg); --radius-xl: var(--t-radius-xl);
+  --radius-check: min(4px, var(--t-radius-sm)); --border-width: var(--t-border-width);
 }
+[data-theme="tempest"] .toggle-btn { --border-width: 1px; background-color: var(--t-surface-highest); } /* the switch's knob is placed for this width */
+[data-theme="tempest"] .toggle-btn[aria-checked="true"] { background-color: var(--t-primary); }
+[data-theme="tempest"] .toggle-btn:focus-visible { outline-color: var(--t-primary); }
+[data-theme="tempest"] .tempest-scroll::-webkit-scrollbar-track,
+[data-theme="tempest"].tempest-scroll::-webkit-scrollbar-track { background: var(--t-background); }
+[data-theme="tempest"] .tempest-scroll::-webkit-scrollbar-thumb,
+[data-theme="tempest"].tempest-scroll::-webkit-scrollbar-thumb { background: var(--t-outline); border-color: var(--t-background); }
 [data-theme="tempest"] #app-shell,
 [data-theme="tempest"] #app-shell[data-status] { --slime-color: var(--t-primary); --slime-secondary: var(--t-secondary); }
 [data-theme="tempest"] #app-shell[data-status="paused"] { --slime-color: var(--t-warning); --slime-secondary: var(--t-outline); }
